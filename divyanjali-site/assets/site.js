@@ -1,7 +1,7 @@
 /* Divyanjali site: small shared script, no libraries. */
 const CONFIG = {
   SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwlZ0KujTvaUagVM4TVpEUeVyp2XH2svG3bRkh-k7ipESLJchbw4Bj6afAUSl-JWfWE/exec',
-  WHATSAPP: ''  // the school's WhatsApp number with country code, e.g. '9198XXXXXXXX'. Empty: contact buttons open the enquiry form
+  WHATSAPP: '919381012006'  // the school's WhatsApp number with country code, e.g. '9198XXXXXXXX'. Empty: contact buttons open the enquiry form
 };
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];

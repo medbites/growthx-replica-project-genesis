@@ -115,7 +115,7 @@ def header(path):
 FOOTER = '''<footer>
   <div class="wrap cols">
     <div class="stack" style="gap:8px"><a class="logo" href="/"><img src="/assets/logo-mark-white.webp" alt="" width="56" height="55"><b>Divyanjali</b></a><p class="muted">Bharatanatyam since 1994 · CIT Nagar, Chennai</p></div>
-    <div class="stack" style="gap:4px"><p class="muted">Visit</p><p id="fAddr">CIT Nagar, Chennai</p><p id="fWa"><a href="/book">Book and Enquire</a></p></div>
+    <div class="stack" style="gap:4px"><p class="muted">Visit</p><p id="fAddr">CIT Nagar, Chennai</p><p id="fWa"><a data-wa="Hello Divyanjali" href="https://wa.me/919381012006">WhatsApp +91 93810 12006</a></p></div>
     <div class="stack" style="gap:4px"><p class="muted">Explore</p><a href="/about">About</a><a href="/choreographies">Choreographies</a><a href="/learn">Learn</a><a href="/events">Events</a><a href="/gallery">Gallery and Videos</a></div>
     <div class="stack" style="gap:4px"><p class="muted">More</p><a href="/media">Media Room</a><a href="/store">Store</a><a href="/book">Book and Enquire</a><a href="/privacy">Privacy</a></div>
     <div class="stack" style="gap:4px"><p class="muted">Follow</p><a id="fIg" href="https://www.instagram.com/divyanjalidance/" target="_blank" rel="noopener">Instagram</a><a id="fYt" href="https://www.youtube.com/channel/UCLPvhdH5qXt0R4IyDt1eSHg" target="_blank" rel="noopener">YouTube</a><a id="fFb" href="https://www.facebook.com/divyanjali.dance/" target="_blank" rel="noopener">Facebook</a></div>
@@ -1234,6 +1234,8 @@ def book():
   </form>
   <aside class="enq-side">
     <h3>Other ways to reach us</h3>
+    <a class="ct" data-wa="Hello Divyanjali" href="https://wa.me/919381012006">{icon('whatsapp-logo')}<span><small>WhatsApp</small><b>+91 93810 12006</b><em>We reply within 24 hours</em></span></a>
+    <a class="ct" href="tel:+919381012006">{icon('phone')}<span><small>Call</small><b>+91 93810 12006</b><em>Tap to call</em></span></a>
     <a class="ct" href="https://www.instagram.com/divyanjalidance/" target="_blank" rel="noopener">{icon('hands-clapping')}<span><small>Instagram</small><b>@divyanjalidance</b><em>Message us on Instagram</em></span></a>
     <a class="ct" href="https://www.facebook.com/divyanjali.dance/" target="_blank" rel="noopener">{icon('users-three')}<span><small>Facebook</small><b>divyanjali.dance</b><em>Follow and message us</em></span></a>
     <a class="ct" href="https://www.youtube.com/channel/UCLPvhdH5qXt0R4IyDt1eSHg" target="_blank" rel="noopener">{icon('monitor-play')}<span><small>YouTube</small><b>Divyanjali</b><em>Watch our productions</em></span></a>

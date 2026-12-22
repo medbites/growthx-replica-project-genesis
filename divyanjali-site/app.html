@@ -353,7 +353,7 @@ footer .logo b,footer .logo{color:#FFFFFF}
 <footer>
   <div class="wrap cols">
     <div class="stack" style="gap:8px"><a class="logo" href="/"><img src="/assets/logo-mark-white.webp" alt="" width="56" height="55"><b>Divyanjali</b></a><p class="muted">Bharatanatyam since 1994 · CIT Nagar, Chennai</p></div>
-    <div class="stack" style="gap:4px"><p class="muted">Visit</p><p id="fAddr">CIT Nagar, Chennai</p><p id="fWa"><a href="/book">Book and Enquire</a></p></div>
+    <div class="stack" style="gap:4px"><p class="muted">Visit</p><p id="fAddr">CIT Nagar, Chennai</p><p id="fWa"><a data-wa="Hello Divyanjali" href="https://wa.me/919381012006">WhatsApp +91 93810 12006</a></p></div>
     <div class="stack" style="gap:4px"><p class="muted">Explore</p><a href="/about">About</a><a href="/choreographies">Choreographies</a><a href="/learn">Learn</a><a href="/events">Events</a><a href="/gallery">Gallery and Videos</a></div>
     <div class="stack" style="gap:4px"><p class="muted">More</p><a href="/media">Media Room</a><a href="/store">Store</a><a href="/book">Book and Enquire</a><a href="/privacy">Privacy</a></div>
     <div class="stack" style="gap:4px"><p class="muted">Follow</p><a id="fIg" href="https://www.instagram.com/divyanjalidance/" target="_blank" rel="noopener">Instagram</a><a id="fYt" href="https://www.youtube.com/channel/UCLPvhdH5qXt0R4IyDt1eSHg" target="_blank" rel="noopener">YouTube</a><a id="fFb" href="https://www.facebook.com/divyanjali.dance/" target="_blank" rel="noopener">Facebook</a></div>
@@ -372,7 +372,7 @@ const CONFIG = {
   SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwlZ0KujTvaUagVM4TVpEUeVyp2XH2svG3bRkh-k7ipESLJchbw4Bj6afAUSl-JWfWE/exec',                                  // Apps Script web app URL (ends with /exec). Empty = demo data.
   SITE_URL: /^https?:/.test(location.protocol) ? location.origin : 'https://divyanjalidance.com', // share links use the address the site is open on
   PRETTY_LINKS: true,                              // true: /e/CODE (Cloudflare Pages). false: /?e=CODE (GitHub Pages)
-  WHATSAPP: '',                        // country code + number, digits only
+  WHATSAPP: '919381012006',                        // country code + number, digits only
   SHOW_PAST: false,                                // true: show the Past events section and archive
   SHOW_FORMS: false,                               // true: show the Perform in the Season and Book & enquire forms
   SEASON: 'Dance Season 2026–27 · November to January',
@@ -866,7 +866,6 @@ $('#dlg').addEventListener('click', (ev) => { if (ev.target === $('#dlg')) $('#d
   document.querySelectorAll('[data-show]').forEach((el) => { el.hidden = !(el.dataset.show === 'past' ? CONFIG.SHOW_PAST : CONFIG.SHOW_FORMS); });
   $('#season').textContent = CONFIG.SEASON;
   $('#fAddr').textContent = CONFIG.ADDRESS;
-  if (CONFIG.WHATSAPP) $('#fWa').textContent = 'WhatsApp +' + CONFIG.WHATSAPP;
   $('#waFloat').href = waLink('Hello Divyanjali');
   const feed = CONFIG.SITE_URL + '/calendar.ics', webcal = feed.replace(/^https?:/, 'webcal:');
   $('#subUrl').textContent = feed;
