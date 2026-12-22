@@ -683,7 +683,7 @@ $$('form[data-enquiry]').forEach((f) => {
 
 /* ----- Gallery videos and Instagram posts, from assets/media.json (easy to edit, no rebuild) ----- */
 (async function mediaLists() {
-  const yt = $('#ytList'), ig = $('#igList'); if (!yt && !ig) return;
+  const yt = $('#ytList'), ig = $('#igList'), igHome = $('#igHome'); if (!yt && !ig && !igHome) return;
   let m = { youtube: [], instagram: [] };
   try { m = await (await fetch('/assets/media.json', { cache: 'no-cache' })).json(); } catch (err) { /* keep empty */ }
   if (yt) {
@@ -692,6 +692,10 @@ $$('form[data-enquiry]').forEach((f) => {
       + '<figcaption><b>' + esc(v.title) + '</b><span>' + esc([v.cat, when(v.date)].filter(Boolean).join(' · ')) + '</span></figcaption></figure>').join('')
       + '<a class="ig vc-more" href="https://www.youtube.com/channel/UCLPvhdH5qXt0R4IyDt1eSHg" target="_blank" rel="noopener"><b>More on our YouTube channel ›</b></a>';
     $$('.yt[data-yt]', yt).forEach((b) => { const id = ytId(b.dataset.yt); b.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)'; b.insertAdjacentHTML('afterbegin', '<span class="play" aria-hidden="true"></span>'); });
+  }
+  if (igHome && (m.instagram || []).length) {  // reels and posts pasted into media.json show on the home page too
+    igHome.innerHTML = m.instagram.slice(0, 6).map((p) => '<button class="ig" type="button" data-ig="' + esc(p.link) + '"><b>▶ ' + esc(p.title || 'Instagram') + '</b></button>').join('');
+    igHome.hidden = false;
   }
   if (ig) {
     ig.innerHTML = (m.instagram || []).map((p) => '<button class="ig" type="button" data-ig="' + esc(p.link) + '"><b>▶ ' + esc(p.title || 'Instagram') + '</b></button>').join('')
