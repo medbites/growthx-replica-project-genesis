@@ -43,7 +43,7 @@ $$('.ph[data-src]').forEach((ph) => {
   const img = new Image();
   img.loading = 'lazy'; img.decoding = 'async';
   img.alt = ph.dataset.alt || $('span', ph)?.textContent || '';
-  img.onerror = () => img.remove();
+  img.onerror = () => { if (ph.dataset.full && !img.src.endsWith(ph.dataset.full)) img.src = ph.dataset.full; else img.remove(); };  // a small card copy may be missing: use the full photo
   img.src = ph.dataset.src;
   ph.appendChild(img);
 });

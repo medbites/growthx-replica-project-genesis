@@ -122,5 +122,21 @@ def main():
     print(len(done), 'stand-ins written:', ', '.join(done) or 'none')
 
 
+def cards(width=600):
+    """Small copies of the production photos for the Choreographies cards (assets/img/card/)."""
+    out = os.path.join(IMG, 'card'); os.makedirs(out, exist_ok=True)
+    n = 0
+    for name in sorted(os.listdir(IMG)):
+        if not (name.startswith('prod-') and name.endswith('.jpg')):
+            continue
+        src, dst = os.path.join(IMG, name), os.path.join(out, name)
+        if os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src):
+            continue
+        im = Image.open(src).convert('RGB'); im.thumbnail((width, width * 2), Image.LANCZOS)
+        im.save(dst, quality=78, optimize=True, progressive=True); n += 1
+    print(n, 'card copies written')
+
+
 if __name__ == '__main__':
     main()
+    cards()

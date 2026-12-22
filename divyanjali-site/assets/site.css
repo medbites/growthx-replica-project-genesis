@@ -1355,3 +1355,6 @@ section[id],.fb-sec{scroll-margin-top:96px}
 .top .logo{flex:none}
 .top .nav{min-width:0}
 @media (max-width:1180px){.nav .hide-m{display:none}.menu{display:block}}
+/* bigger tap areas for two small links */
+.nav .navcal{padding-block:12px}
+.pr-all{display:inline-block;padding-block:12px}

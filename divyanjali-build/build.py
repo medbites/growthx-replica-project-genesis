@@ -133,7 +133,44 @@ FOOTER = '''<footer>
 
 WA = '<a class="wa" data-wa="Hello Divyanjali" href="#" aria-label="Chat with Divyanjali on WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/></svg></a>'
 
+SITE_URL = 'https://divyanjali.in'
+SHARE_IMAGE = '/assets/img/prod-andal-vaibhavam.jpg'
+NOINDEX = ('/404', '/thank-you')
+INDEXED = []  # every page written, for sitemap.xml
+
+
+def short_title(t, limit=62):
+    """Search engines cut titles near 60 characters: keep the first part and the school's name."""
+    if len(t) <= limit:
+        return t
+    first = t.split(' · ')[0]
+    t2 = first + ' · Divyanjali'
+    return t2 if len(t2) <= limit else first[:limit - 1].rstrip() + '…'
+
+
+def short_desc(d, limit=158):
+    if len(d) <= limit:
+        return d
+    cut = d[:limit - 1]
+    return cut[:cut.rfind(' ')].rstrip(' ,;:·') + '…'
+
+
 def page(path, title, desc, body, extra_head='', scripts=''):
+    title, desc = short_title(title), short_desc(desc)
+    url = SITE_URL + ('/' if path in ('', '/') else path)
+    # one canonical link and one share image per page, always as full addresses
+    extra_head = re.sub(r'<link rel="canonical"[^>]*>\n?', '', extra_head)
+    m = re.search(r'<meta property="og:image" content="([^"]+)">\n?', extra_head)
+    img = m.group(1) if m else SHARE_IMAGE
+    extra_head = re.sub(r'<meta property="og:image"[^>]*>\n?', '', extra_head)
+    img = img if img.startswith('http') else SITE_URL + img
+    seo = (f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n<meta property="og:image" content="{img}">\n'
+           f'<meta property="og:site_name" content="Divyanjali">\n<meta name="twitter:card" content="summary_large_image">\n')
+    if path in NOINDEX:
+        seo += '<meta name="robots" content="noindex">\n'
+    elif url not in INDEXED:
+        INDEXED.append(url)
+    extra_head = seo + extra_head
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -1006,7 +1043,7 @@ def choreographies():
         SLOTS.append((PAGE[0], f'prod-{k}.jpg', 'poster · ' + p['title'], '1200×1500'))
         yr = '<small>' + p['year'] + '</small>' if p['year'] else ''
         return (f'<button type="button" class="pc reveal" data-i="{i}" style="--i:{i % 6}" aria-haspopup="dialog">'
-                f'<span class="pc-art ph" data-src="/assets/img/prod-{k}.jpg" data-alt="{e(p["title"])}"><span class="pc-t">{e(p["title"])}</span></span>'
+                f'<span class="pc-art ph" data-src="/assets/img/card/prod-{k}.jpg" data-full="/assets/img/prod-{k}.jpg" data-alt="{e(p["title"])}"><span class="pc-t">{e(p["title"])}</span></span>'
                 f'<span class="pc-b">{yr}<b>{e(p["title"])}</b><span>{e(p["line"])}</span></span></button>')
     blob = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
     return page('/choreographies', 'Enchanting Choreographies · Divyanjali productions', 'Bharatanatyam productions by Dr. S. Divyasena from Tamil, Sanskrit and Telugu literature, presented across India and abroad.', f'''
@@ -1435,6 +1472,9 @@ def patch_events_app():
     s = open(p, encoding='utf-8').read()
     s = re.sub(r'<header class="top">.*?</header>', header('/events'), s, count=1, flags=re.S)
     s = re.sub(r'<footer>.*?</footer>', FOOTER, s, count=1, flags=re.S)
+    if 'rel="canonical"' not in s:  # the calendar page gets the same search and share tags as the others
+        s = s.replace('<meta property="og:title"', f'<link rel="canonical" href="{SITE_URL}/events">\n<meta property="og:url" content="{SITE_URL}/events">\n'
+                      f'<meta property="og:image" content="{SITE_URL}{SHARE_IMAGE}">\n<meta name="twitter:card" content="summary_large_image">\n<meta property="og:title"', 1)
     if '/assets/site.css' not in s:
         s = s.replace('<style>', '<link rel="stylesheet" href="/assets/site.css">\n<style>', 1)
     open(p, 'w', encoding='utf-8').write(s)
@@ -1469,6 +1509,13 @@ if __name__ == '__main__':
     write('404.html', simple, '/404', 'Page not found · Divyanjali', 'This page has stepped off the stage.', 'The link may be old. These are the pages people look for most.',
           '<a class="btn" href="/learn">Classes</a><a class="btn-o" href="/choreographies">Productions</a><a class="btn-o" href="/events">Events</a><a class="btn-o" href="/book">Book and Enquire</a>')
     patch_events_app()
+    INDEXED.append(SITE_URL + '/events')
+    today = __import__('datetime').date.today().isoformat()
+    open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf-8').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + ''.join(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in INDEXED) + '</urlset>\n')
+    open(os.path.join(SITE, 'robots.txt'), 'w', encoding='utf-8').write(
+        f'User-agent: *\nAllow: /\nDisallow: /thank-you\n\nSitemap: {SITE_URL}/sitemap.xml\n')
     seen, rows = set(), []
     for pg, f, label, size in SLOTS:
         if f in seen: continue
