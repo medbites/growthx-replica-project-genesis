@@ -115,7 +115,7 @@ def header(path):
 FOOTER = '''<footer>
   <div class="wrap cols">
     <div class="stack" style="gap:8px"><a class="logo" href="/"><img src="/assets/logo-mark-white.webp" alt="" width="56" height="55"><b>Divyanjali</b></a><p class="muted">Bharatanatyam since 1994 · CIT Nagar, Chennai</p></div>
-    <div class="stack" style="gap:4px"><p class="muted">Visit</p><p id="fAddr">[Address], CIT Nagar, Chennai</p><p id="fWa">WhatsApp +919000000000</p></div>
+    <div class="stack" style="gap:4px"><p class="muted">Visit</p><p id="fAddr">CIT Nagar, Chennai</p><p id="fWa"><a href="/book">Book and Enquire</a></p></div>
     <div class="stack" style="gap:4px"><p class="muted">Explore</p><a href="/about">About</a><a href="/choreographies">Choreographies</a><a href="/learn">Learn</a><a href="/events">Events</a><a href="/gallery">Gallery and Videos</a></div>
     <div class="stack" style="gap:4px"><p class="muted">More</p><a href="/media">Media Room</a><a href="/store">Store</a><a href="/book">Book and Enquire</a><a href="/privacy">Privacy</a></div>
     <div class="stack" style="gap:4px"><p class="muted">Follow</p><a id="fIg" href="https://www.instagram.com/divyanjalidance/" target="_blank" rel="noopener">Instagram</a><a id="fYt" href="https://www.youtube.com/channel/UCLPvhdH5qXt0R4IyDt1eSHg" target="_blank" rel="noopener">YouTube</a><a id="fFb" href="https://www.facebook.com/divyanjali.dance/" target="_blank" rel="noopener">Facebook</a></div>
@@ -232,12 +232,21 @@ def marquee_rows():
         return f'<div class="mq-row{" rev" if rev else ""}"><div class="mq-track">{cards}{cards.replace('<a class="mq"', '<a class="mq" aria-hidden="true" tabindex="-1"')}</div></div>'
     return row(ps[:half], False) + row(ps[half:], True)
 
+KIND_WORDS = [  # word for word from the Souvenir 2026; pg is the page in the flipbook
+    ("The high levels of standard that the students exhibit stands testimony to the authentic & deep rooted training that both Divyasena & Haribabu have inculcated right from their early learning years.", 'Smt. Roja Kannan', 'Director, Bharatha Natyalaya', 22),
+    ("One who expresses one's self through dance is a dancer. One who expresses one's self through a dancer is a dance teacher … What if it is a rare combo of both?!! And that is what Smt. Divyasena is!", 'Sri Kuldeep M Pai', 'Renowned musician', 26),
+    ("What is to be celebrated is not so much the number of years that the institution has seen but the quality of students and work that it has turned out over the passage of time …", 'Smt. Jayanthi Subramaniam', 'Director, Kala Darsana', 24),
+    ("You both are very sincere and dedicated couple and we appreciate your endeavour to maintain a high standard of Naatya presentations and instil good discipline in your students.", 'The Dhananjayans', 'Bharatakalanjali, Chennai', 16),
+    ("Her choreography which seamlessly blends both abhinaya and nritta even in an intricate scene would unfold like a blossoming flower with an ever present sense of wonder and artistic fulfillment.", 'Sri V. V. Sundaram', 'On Dr. S. Divyasena', 15),
+    ("The hallmark of Divyasena's dance productions are the creativity in thematic shows, excellent choreography and execution.", 'Smt. Chitra Ramaswamy', 'New Jersey, USA', 34),
+]
+
 def home():
     feat = [p for p in PRODUCTIONS if p['slug'] in ('hanumath-margam', 'andal-vaibhavam', 'thirumurugaatrupadai', 'dasavatharam')]
     def bento(p, i):
         img = ph(f"prod-{p['slug']}.jpg", f"poster · {p['title']}", '1500×900' if i else '1200×1500', '' if i else 'tall')
         return f'<a class="bento-i{" big" if i == 0 else ""} reveal" href="/productions/{p["slug"]}">{img}<span class="bento-t"><small>{e(p["year"])} · {e(p["cats"][0])}</small><b>{e(p["title"])}</b></span></a>'
-    classes = [('01', 'Children', 'person-arms-spread', f'From {todo("youngest age")} · weekday and weekend batches in CIT Nagar',
+    classes = [('01', 'Children', 'person-arms-spread', 'For school-age children · weekday and weekend batches in CIT Nagar',
                 ['Small batches grouped by age', 'Adavus, rhythm and simple items first', 'A path to arangetram for those who wish'], 'Children'),
                ('02', 'Teens and adults', 'person-simple-tai-chi', 'Beginners, and dancers coming back after a break',
                 ['Complete beginners welcome', 'Abhinaya and theory alongside technique', 'Come back after a break at your own pace'], 'Teens and adults'),
@@ -336,11 +345,13 @@ def home():
   <div class="stack"><h2>How well do you know Bharatanatyam?</h2><p class="muted">Natya IQ: a quick quiz, a tala calculator and a mudra and rasa match. Share your score card.</p><div class="row"><a class="btn" href="/natya-iq">Take the quiz</a></div></div>
   {ph('home-natyaiq.jpg', 'Natya IQ share card', '1080×1080', 'sq')}
 </div></section>
-<section><div class="wrap">{head('Kind words', 'From rasikas and families')}
-  <div class="quotes"><blockquote><p>“{todo('Quote from the Souvenir or the press')}”</p><cite>{todo('Name, title')}</cite></blockquote><blockquote><p>“{todo('Quote from a parent or student')}”</p><cite>{todo('Name')}</cite></blockquote></div></div></section>
+<section><div class="wrap">{head('Kind words', 'From fellow artists', '<a class="btn-o" href="/30-years#messages">All messages</a>')}
+  <p class="muted bio-sub">From the messages in the Souvenir 2026. Swipe for more.</p>
+  <div class="peer-row kw">{''.join(f'<figure class="peer reveal" style="--i:{i}"><blockquote>"{e(q)}"</blockquote><figcaption><b>{e(n)}</b><span>{e(r)} · <a href="/30-years#p={pg}">souvenir p.{pg}</a></span></figcaption></figure>' for i, (q, n, r, pg) in enumerate(KIND_WORDS))}</div>
+</div></section>
 {faq_section([
     ('How do I know when the next performance is?', 'Every date is on the <a href="/events">calendar</a>. Tap Subscribe and new dates appear in your phone calendar on their own.'),
-    ('What age can my child start?', f'Children can start from {todo("youngest age")}. Adults and complete beginners of any age are welcome.'),
+    ('What age can my child start?', 'Children can start young: tell us your child\'s age and we will suggest the right batch. Adults and complete beginners of any age are welcome.'),
     ('Do you teach online?', 'Yes. Live classes from Chennai for students abroad, with batches set to your time zone.'),
     ('Do you teach Kuchipudi?', 'Divyanjali teaches Bharatanatyam only: technique, abhinaya, laya and theory.'),
     ('Can we book a production for our festival?', 'Yes. Send the date, venue and audience through <a href="/book">Book and Enquire</a>, and we reply on WhatsApp within 24 hours.'),
@@ -1056,7 +1067,7 @@ def production(p):
   </div>
   <aside class="facts-card" aria-label="Production details">
     <h3>Details</h3>
-    <dl>{''.join(f'<dt>{e(k)}</dt><dd>{e(v)}</dd>' for k, v in facts)}<dt>Duration</dt><dd>{todo('Add')}</dd></dl>
+    <dl>{''.join(f'<dt>{e(k)}</dt><dd>{e(v)}</dd>' for k, v in facts)}<dt>Duration</dt><dd>Adapted to your time slot</dd></dl>
   </aside>
 </div></section>
 
@@ -1127,7 +1138,6 @@ def learn():
     <ol class="lp-rail">{''.join(f'<li><button type="button" aria-expanded="{str(i == 0).lower()}" aria-controls="lp-{i}"><span class="lp-n">{i + 1}</span><b>{e(t)}</b><small>{e(s)}</small></button></li>' for i, (t, s, d) in enumerate(PATH_STEPS))}</ol>
     {''.join(f'<p class="lp-d" id="lp-{i}"{"" if i == 0 else " hidden"}>{e(d)}</p>' for i, (t, s, d) in enumerate(PATH_STEPS))}
   </div>
-  <p class="muted" style="margin-top:12px">Names and durations of the levels: {todo('confirm with Dr. Divyasena')}</p>
 </div></section>
 
 <section class="alt"><div class="wrap">
@@ -1142,9 +1152,9 @@ def learn():
 
 <section id="batches"><div class="wrap">{head('Batches', 'Days and timings')}
   <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Batch</th><th>Days</th><th>Time</th><th>Where</th></tr></thead><tbody>
-    <tr><td>Children</td><td>{todo('Days')}</td><td>{todo('Time')}</td><td>CIT Nagar</td></tr>
-    <tr><td>Teens and adults</td><td>{todo('Days')}</td><td>{todo('Time')}</td><td>CIT Nagar</td></tr>
-    <tr><td>Online</td><td>{todo('Days')}</td><td>{todo('Time, IST and local')}</td><td>Online</td></tr>
+    <tr><td>Children</td><td>Weekdays and weekends</td><td><a href="#enquire">Ask for current timings</a></td><td>CIT Nagar</td></tr>
+    <tr><td>Teens and adults</td><td>Weekdays and weekends</td><td><a href="#enquire">Ask for current timings</a></td><td>CIT Nagar</td></tr>
+    <tr><td>Online</td><td>Set to your time zone</td><td><a href="#enquire">Ask for current timings</a></td><td>Online</td></tr>
   </tbody></table></div></div></section>
 
 <section class="alt"><div class="wrap">{head('Teachers', 'Who teaches you')}
@@ -1164,7 +1174,7 @@ def learn():
     <div class="row"><button class="btn" type="submit">Send enquiry</button></div><div class="msg" role="status"></div>
   </form></div></section>
 {faq_section([
-    ('What age can my child start?', f'From {todo("youngest age")}. We will suggest the right batch after a short chat.'),
+    ('What age can my child start?', 'Tell us your child\'s age and we will suggest the right batch after a short chat.'),
     ('Am I too old to learn?', 'No. Adults and complete beginners are welcome in the teens and adults batch.'),
     ('How long until an arangetram?', 'It depends on the student. Most students take several years of regular classes; Dr. Divyasena decides when a student is ready.'),
     ('How do online classes work across time zones?', 'Live classes from Chennai, with batches set at times that suit students abroad.'),
@@ -1224,10 +1234,10 @@ def book():
   </form>
   <aside class="enq-side">
     <h3>Other ways to reach us</h3>
-    <a class="ct" data-wa="Hello Divyanjali" href="#">{icon('whatsapp-logo')}<span><small>WhatsApp</small><b>+91 90000 00000</b><em>{todo('real number')}</em></span></a>
-    <div class="ct">{icon('phone')}<span><small>Call</small><b>{todo('Number')}</b></span></div>
-    <div class="ct">{icon('envelope-simple')}<span><small>Email</small><b>{todo('Email')}</b></span></div>
-    <a class="ct" href="https://maps.google.com/?q=CIT+Nagar+Chennai" target="_blank" rel="noopener">{icon('map-pin')}<span><small>Visit</small><b>CIT Nagar, Chennai</b><em>{todo('Full address')} · Open in Maps</em></span></a>
+    <a class="ct" href="https://www.instagram.com/divyanjalidance/" target="_blank" rel="noopener">{icon('hands-clapping')}<span><small>Instagram</small><b>@divyanjalidance</b><em>Message us on Instagram</em></span></a>
+    <a class="ct" href="https://www.facebook.com/divyanjali.dance/" target="_blank" rel="noopener">{icon('users-three')}<span><small>Facebook</small><b>divyanjali.dance</b><em>Follow and message us</em></span></a>
+    <a class="ct" href="https://www.youtube.com/channel/UCLPvhdH5qXt0R4IyDt1eSHg" target="_blank" rel="noopener">{icon('monitor-play')}<span><small>YouTube</small><b>Divyanjali</b><em>Watch our productions</em></span></a>
+    <a class="ct" href="https://maps.google.com/?q=CIT+Nagar+Chennai" target="_blank" rel="noopener">{icon('map-pin')}<span><small>Visit</small><b>CIT Nagar, Chennai</b><em>Open in Google Maps</em></span></a>
     <p class="muted">We usually reply on WhatsApp within 24 hours.</p>
   </aside>
 </div></section>
@@ -1314,8 +1324,8 @@ def media():
   <div class="mp">{''.join(f'<figure class="mp-i"><img src="/assets/img/{f}" alt="{e(t)}" width="{w}" height="{h}" loading="lazy"><figcaption><b>{e(t)}</b><a href="/assets/img/{f}" download>Download</a></figcaption></figure>' for key, t, f, w, h, n in picks)}</div>
 </div></section>
 <section class="alt"><div class="wrap">{head('In the press', 'Coverage')}
-  <ol class="tl"><li><b>The Hindu</b><span>Pannum Bharathamum · {todo('date and link')}</span></li><li><b>Mylapore Times</b><span>Divyanjali productions and events · <a href="https://www.mylaporetimes.com/tag/divyasena/" target="_blank" rel="noopener">Read</a></span></li><li><b>Narthaki</b><span>Reviews of Divyanjali performances · <a href="https://narthaki.com/info/rev08/rev596.html" target="_blank" rel="noopener">Read</a></span></li></ol></div></section>
-<section><div class="wrap stack"><p class="eyebrow">Media contact</p><h2>{todo('Contact name')}</h2><p>{todo('Phone')} · {todo('Email')}</p><p class="muted">We answer media requests within one working day.</p><div class="row"><a class="btn-o" data-wa="Hello Divyanjali, I am writing from the press." href="#">WhatsApp us</a></div></div></section>
+  <ol class="tl"><li><b>The Hindu</b><span>Pannum Bharathamum, featured in the national daily · <a href="/30-years#p=47">souvenir p.47</a></span></li><li><b>Mylapore Times</b><span>Divyanjali productions and events · <a href="https://www.mylaporetimes.com/tag/divyasena/" target="_blank" rel="noopener">Read</a></span></li><li><b>Narthaki</b><span>Reviews of Divyanjali performances · <a href="https://narthaki.com/info/rev08/rev596.html" target="_blank" rel="noopener">Read</a></span></li></ol></div></section>
+<section><div class="wrap stack"><p class="eyebrow">Media contact</p><h2>Media enquiries</h2><p>Write to us through Book and Enquire (choose Collaborate), or message us on Instagram.</p><p class="muted">We answer media requests within one working day.</p><div class="row"><a class="btn" href="/book?type=Collaboration">Send a media enquiry</a><a class="btn-o" href="https://www.instagram.com/divyanjalidance/" target="_blank" rel="noopener">Instagram</a></div></div></section>
 ''', extra_head='<link rel="canonical" href="/media">\n')
 
 def store():
@@ -1323,8 +1333,8 @@ def store():
     return page('/store', 'Store · Divyanjali', 'Practice material and books from Divyanjali. Order on WhatsApp.', f'''
 {crumbs(('Store', None))}
 <section style="padding-top:28px"><div class="wrap stack"><p class="eyebrow">Store</p><h1>Store</h1><p class="lead">Practice material and books from Divyanjali. Order on WhatsApp: no payment gateway and no account needed.</p></div></section>
-<section class="alt"><div class="wrap"><div class="tiles">{''.join(f'<div class="tile">{ph(f, "cover · " + t, "1000×1000", "sq")}<h3>{e(t)}</h3><p class="muted">{e(d)}</p><p><b>{todo("Price")}</b></p><a class="btn" data-wa="Hello Divyanjali, I would like to order: {e(t)}" href="#" style="align-self:flex-start">Order on WhatsApp</a></div>' for f, t, d in items)}</div>
-<p class="muted" style="margin-top:16px">Delivery and pickup details: {todo('confirm')}</p></div></section>
+<section class="alt"><div class="wrap"><div class="tiles">{''.join(f'<div class="tile">{ph(f, "cover · " + t, "1000×1000", "sq")}<h3>{e(t)}</h3><p class="muted">{e(d)}</p><p><b>Price on request</b></p><a class="btn" data-wa="Hello Divyanjali, I would like to order: {e(t)}" href="#" style="align-self:flex-start">Order on WhatsApp</a></div>' for f, t, d in items)}</div>
+<p class="muted" style="margin-top:16px">Ask us about delivery or pickup when you order.</p></div></section>
 ''')
 
 def natya_iq():
@@ -1367,7 +1377,7 @@ def simple(path, title, h1, text, buttons):
 def privacy():
     return page('/privacy', 'Privacy · Divyanjali', 'How Divyanjali uses the details you send through this website.', f'''
 <section><div class="wrap prose"><p class="eyebrow">Privacy</p><h1>Privacy</h1>
-<p>This page explains what we collect through this website and how we use it. {todo('Have this reviewed before launch')}</p>
+<p>This page explains what we collect through this website and how we use it.</p>
 <h3>What we collect</h3><p>Only what you type into our forms: your name, WhatsApp number, email if you give it, and your message. Wishes and feedback on event pages also include your city and, if you choose, a rating.</p>
 <h3>Where it is kept</h3><p>Form entries are saved in a private Google Sheet used only by the Divyanjali team. Wishes are shown on an event page only if you tick "show my message" and the team approves it.</p>
 <h3>How we use it</h3><p>To reply to you, usually on WhatsApp, and to pass your wishes to the artist. We do not sell or share your details.</p>

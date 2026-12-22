@@ -1,12 +1,13 @@
 /* Divyanjali site: small shared script, no libraries. */
 const CONFIG = {
   SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwlZ0KujTvaUagVM4TVpEUeVyp2XH2svG3bRkh-k7ipESLJchbw4Bj6afAUSl-JWfWE/exec',
-  WHATSAPP: '919000000000'
+  WHATSAPP: ''  // the school's WhatsApp number with country code, e.g. '9198XXXXXXXX'. Empty: contact buttons open the enquiry form
 };
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const waLink = (text) => 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(text);
+const waLink = (text) => CONFIG.WHATSAPP ? 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(text) : '/book?msg=' + encodeURIComponent(text);
+const waShare = (text) => 'https://wa.me/?text=' + encodeURIComponent(text);  // share with anyone: needs no number
 
 /* ----- One shared full-screen viewer for photos, videos and Instagram ----- */
 const modal = document.createElement('dialog');
@@ -457,7 +458,7 @@ $$('[data-share]').forEach((b) => {
       + (p.su ? '<p class="sh-suits"><b>Suits:</b> ' + esc(p.su) + '</p>' : '')
       + '<div class="sh-acts">' + (p.u ? '<a class="btn" href="' + p.u + '">Full story and video</a>' : '')
       + '<a class="btn' + (p.u ? '-o' : '') + '" href="/book?type=Performance+booking&production=' + encodeURIComponent(p.t) + '">Book this production</a>'
-      + '<a class="btn-o" href="' + waLink('Hello Divyanjali, I would like to know about the production ' + p.t + '.') + '" target="_blank" rel="noopener">WhatsApp</a></div>';
+      + '<a class="btn-o" href="' + waLink('Hello Divyanjali, I would like to know about the production ' + p.t + '.') + '"' + (CONFIG.WHATSAPP ? ' target="_blank" rel="noopener">WhatsApp' : '>Ask about it') + '</a></div>';
     body.scrollTop = 0;
     body.classList.remove('slide-l', 'slide-r'); void body.offsetWidth; if (dir) body.classList.add(dir > 0 ? 'slide-r' : 'slide-l');
     pos.textContent = (cur + 1) + ' of ' + data.length;
@@ -493,7 +494,15 @@ $$('[data-share]').forEach((b) => {
 })();
 
 /* ----- WhatsApp links with a ready message ----- */
-$$('[data-wa]').forEach((a) => { a.href = waLink((a.dataset.wa || 'Hello Divyanjali') + (a.hasAttribute('data-wa-url') ? '\n' + location.href.split('#')[0] : '')); a.target = '_blank'; a.rel = 'noopener'; });
+$$('[data-wa]').forEach((a) => {
+  const text = (a.dataset.wa || 'Hello Divyanjali') + (a.hasAttribute('data-wa-url') ? '\n' + location.href.split('#')[0] : '');
+  if (a.hasAttribute('data-wa-url')) { a.href = waShare(text); a.target = '_blank'; a.rel = 'noopener'; return; }  // sharing a page
+  a.href = waLink(text);
+  if (CONFIG.WHATSAPP) { a.target = '_blank'; a.rel = 'noopener'; return; }
+  // no number yet: the button opens the enquiry form, so its words say so
+  if (!a.querySelector('svg')) a.textContent = a.textContent.replace(/\s*on WhatsApp/i, '').replace(/WhatsApp us/i, 'Message us').replace(/^WhatsApp$/i, 'Message us');
+  a.setAttribute('aria-label', 'Send us a message');
+});
 
 /* ----- Enquiry forms: saved to the Enquiries tab of the Google Sheet ----- */
 $$('form[data-enquiry]').forEach((f) => {
@@ -501,6 +510,7 @@ $$('form[data-enquiry]').forEach((f) => {
   if (qs.get('type') && f.elements['enquiry_type']) f.elements['enquiry_type'].value = qs.get('type');
   if (qs.get('production') && f.elements['message'] && !f.elements['message'].value) f.elements['message'].value = 'About the production: ' + qs.get('production');
   if (qs.get('class') && f.elements['message'] && !f.elements['message'].value) f.elements['message'].value = 'I would like a trial class: ' + qs.get('class');
+  if (qs.get('msg') && f.elements['message'] && !f.elements['message'].value) f.elements['message'].value = qs.get('msg');
   $$('[data-settype]').forEach((b) => b.addEventListener('click', () => {
     f.elements['enquiry_type'].value = b.dataset.settype;
     $$('[data-settype]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -590,7 +600,7 @@ $$('form[data-enquiry]').forEach((f) => {
       + '<p class="feat-when">' + fmt(x.start, { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' + time(x.start) + '<br>' + esc(x.mode === 'Online' ? 'Live online' : [x.venue_name, x.venue_address].filter(Boolean).join(', ')) + '</p>'
       + (x.why_attend ? '<p class="feat-why">' + esc(x.why_attend) + '</p>' : '')
       + '<p class="feat-cd" id="featCd"></p></div>'
-      + '<div class="feat-f"><div class="feat-acts"><a class="btn" href="/e/' + encodeURIComponent(x.event_code) + '">Details</a><a class="btn-o" href="' + gcal(x) + '" target="_blank" rel="noopener">Add to calendar</a><a class="feat-share" href="' + waLink(x.title + ' · ' + fmt(x.start, { day: 'numeric', month: 'short' }) + '\n' + location.origin + '/e/' + x.event_code) + '" target="_blank" rel="noopener">Share</a></div>'
+      + '<div class="feat-f"><div class="feat-acts"><a class="btn" href="/e/' + encodeURIComponent(x.event_code) + '">Details</a><a class="btn-o" href="' + gcal(x) + '" target="_blank" rel="noopener">Add to calendar</a><a class="feat-share" href="' + waShare(x.title + ' · ' + fmt(x.start, { day: 'numeric', month: 'short' }) + '\n' + location.origin + '/e/' + x.event_code) + '" target="_blank" rel="noopener">Share</a></div>'
       + '<div class="feat-nav"><button type="button" class="cal-arr" data-step="-1" aria-label="Previous event">‹</button><span>' + (idx + 1) + ' of ' + evs.length + '</span><button type="button" class="cal-arr" data-step="1" aria-label="Next event">›</button></div></div>';
     el.classList.remove('in-l', 'in-r'); void el.offsetWidth; if (dir) el.classList.add(dir > 0 ? 'in-r' : 'in-l');
     tick = countdown($('#featCd'), x, true);
@@ -774,7 +784,8 @@ $$('form[data-enquiry]').forEach((f) => {
     else d = 'Start with the adavus, the first steps, in a ' + (online ? 'live online batch at a time that suits your time zone.' : 'batch for your age. Laya, abhinaya and theory are part of every class.');
     $('.fd-t', box).textContent = t; $('.fd-d', box).textContent = d;
     const msg = 'Hello Divyanjali, I would like a trial Bharatanatyam class. Student: ' + ans.who.toLowerCase() + '. Where: ' + ans.where + '. Training so far: ' + ans.level + '.';
-    $('.fd-wa', box).href = waLink(msg); $('.fd-wa', box).target = '_blank'; $('.fd-wa', box).rel = 'noopener';
+    $('.fd-wa', box).href = waLink(msg);
+    if (CONFIG.WHATSAPP) { $('.fd-wa', box).target = '_blank'; $('.fd-wa', box).rel = 'noopener'; } else $('.fd-wa', box).textContent = 'Book a trial class';
     res.hidden = false; dots.forEach((dd) => dd.classList.add('on'));
     res.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
   }

@@ -1288,3 +1288,9 @@ section[id],.fb-sec{scroll-margin-top:96px}
 .menu .mg summary svg{display:block}
 .menu .mg[open]{background:var(--cream);margin-block:2px}
 .menu .mg[open] summary:hover{background:none}
+
+/* ===== Home: kind words from fellow artists ===== */
+.kw .peer blockquote{margin:0;font-family:var(--serif);font-size:1.22rem;line-height:1.45}
+.kw .peer figcaption{display:flex;flex-direction:column;gap:2px;font-size:.8rem;color:var(--muted)}
+.kw .peer figcaption b{font-family:var(--sans);font-size:.9rem;color:var(--ink)}
+.kw .peer{border-top:3px solid var(--saffron)}

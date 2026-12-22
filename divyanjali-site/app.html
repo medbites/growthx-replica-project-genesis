@@ -353,7 +353,7 @@ footer .logo b,footer .logo{color:#FFFFFF}
 <footer>
   <div class="wrap cols">
     <div class="stack" style="gap:8px"><a class="logo" href="/"><img src="/assets/logo-mark-white.webp" alt="" width="56" height="55"><b>Divyanjali</b></a><p class="muted">Bharatanatyam since 1994 · CIT Nagar, Chennai</p></div>
-    <div class="stack" style="gap:4px"><p class="muted">Visit</p><p id="fAddr">[Address], CIT Nagar, Chennai</p><p id="fWa">WhatsApp +919000000000</p></div>
+    <div class="stack" style="gap:4px"><p class="muted">Visit</p><p id="fAddr">CIT Nagar, Chennai</p><p id="fWa"><a href="/book">Book and Enquire</a></p></div>
     <div class="stack" style="gap:4px"><p class="muted">Explore</p><a href="/about">About</a><a href="/choreographies">Choreographies</a><a href="/learn">Learn</a><a href="/events">Events</a><a href="/gallery">Gallery and Videos</a></div>
     <div class="stack" style="gap:4px"><p class="muted">More</p><a href="/media">Media Room</a><a href="/store">Store</a><a href="/book">Book and Enquire</a><a href="/privacy">Privacy</a></div>
     <div class="stack" style="gap:4px"><p class="muted">Follow</p><a id="fIg" href="https://www.instagram.com/divyanjalidance/" target="_blank" rel="noopener">Instagram</a><a id="fYt" href="https://www.youtube.com/channel/UCLPvhdH5qXt0R4IyDt1eSHg" target="_blank" rel="noopener">YouTube</a><a id="fFb" href="https://www.facebook.com/divyanjali.dance/" target="_blank" rel="noopener">Facebook</a></div>
@@ -372,11 +372,11 @@ const CONFIG = {
   SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwlZ0KujTvaUagVM4TVpEUeVyp2XH2svG3bRkh-k7ipESLJchbw4Bj6afAUSl-JWfWE/exec',                                  // Apps Script web app URL (ends with /exec). Empty = demo data.
   SITE_URL: /^https?:/.test(location.protocol) ? location.origin : 'https://divyanjalidance.com', // share links use the address the site is open on
   PRETTY_LINKS: true,                              // true: /e/CODE (Cloudflare Pages). false: /?e=CODE (GitHub Pages)
-  WHATSAPP: '919000000000',                        // country code + number, digits only
+  WHATSAPP: '',                        // country code + number, digits only
   SHOW_PAST: false,                                // true: show the Past events section and archive
   SHOW_FORMS: false,                               // true: show the Perform in the Season and Book & enquire forms
   SEASON: 'Dance Season 2026–27 · November to January',
-  ADDRESS: '[Address], CIT Nagar, Chennai',
+  ADDRESS: 'CIT Nagar, Chennai',
   INSTAGRAM: '#', FACEBOOK: '#',
   YOUTUBE: 'https://www.youtube.com/channel/UCLPvhdH5qXt0R4IyDt1eSHg'
 };
@@ -415,7 +415,7 @@ function fmtDate(d) { return new Intl.DateTimeFormat('en-IN', { weekday: 'short'
 function fmtLong(d) { return new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(d); }
 function fmtTime(d) { return new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' }).format(d).toUpperCase(); }
 function shareUrl(code) { return CONFIG.SITE_URL + (CONFIG.PRETTY_LINKS ? '/e/' + code : '/?e=' + code); }
-function waLink(text) { return 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(text); }
+function waLink(text) { return CONFIG.WHATSAPP ? 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(text) : '/book?msg=' + encodeURIComponent(text); }
 
 function normalize(e) {
   const time = (e.start_time || '00:00').slice(0, 5);
@@ -682,7 +682,7 @@ function renderEvent(code) {
       (e.why_attend ? '<div class="why"><b>Why attend:</b> ' + esc(e.why_attend) + '</div>' : '') +
       (e.about ? '<p>' + esc(e.about) + '</p>' : '') +
     '</div><aside class="box"><div class="row" style="justify-content:space-between"><p class="eyebrow">Details</p><span class="badge ' + modeCls(e.mode) + '">' + esc(e.mode) + '</span></div><dl class="dl"><dt>Date</dt><dd>' + fmtLong(e.start) + '</dd><dt>Time</dt><dd>' + fmtTime(e.start) + (e.duration ? ' · ' + esc(e.duration) : '') + '</dd><dt>Where</dt><dd>' + whereHtml + '</dd><dt>Entry</dt><dd>' + esc(e.entry || '') + (e.ticket_link && e.ticket_link !== '#' ? '<br><a href="' + esc(e.ticket_link) + '" target="_blank" rel="noopener">Get tickets</a>' : '') + '</dd></dl>' +
-      (e.mode !== 'In person' && !e.past ? '<a class="btn" href="' + waLink('Please register me for ' + e.title + ' (' + e.event_code + ')') + '" target="_blank" rel="noopener">Register on WhatsApp</a>' : '') +
+      (e.mode !== 'In person' && !e.past ? '<a class="btn" href="' + waLink('Please register me for ' + e.title + ' (' + e.event_code + ')') + '"' + (CONFIG.WHATSAPP ? ' target="_blank" rel="noopener">Register on WhatsApp' : '>Register') + '</a>' : '') +
     '</aside></div></section>' +
     '<section class="alt"><div class="wrap two"><div class="stack"><p class="eyebrow">The artist</p>' + perf + '</div>' +
       (e.invite_message ? '<div class="stack"><p class="eyebrow">An invitation</p><blockquote class="inv">“' + esc(e.invite_message) + '”</blockquote><p class="muted">— ' + esc(e.lead_artist || '') + '</p></div>' : '') +
@@ -694,7 +694,7 @@ function renderEvent(code) {
       (e.past ? '<label class="l" for="w_rating">Rating (optional)<select id="w_rating"><option value="">Choose</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>' : '') +
       '<label class="l" for="w_msg">Your message<textarea id="w_msg" required></textarea></label><label class="ck" for="w_pub"><input type="checkbox" id="w_pub"> Show my message on this page after review</label><input class="hp" tabindex="-1" autocomplete="off" id="w_hp" aria-hidden="true"><div class="row"><button class="btn" type="submit">Send</button></div><div id="w_box" role="status"></div></form>' +
       '<div class="wall" id="wall"></div></div></section>' +
-    '<section><div class="wrap cta"><div class="stack" style="gap:6px"><p class="eyebrow">' + cta[0] + '</p><h3>' + cta[1] + '</h3></div><div class="row">' + (CONFIG.SHOW_FORMS ? '<a class="btn" href="#enquire" id="ctaBtn">' + cta[2] + '</a>' : '') + '<a class="btn-o" href="' + waLink('Hello Divyanjali, I saw ' + e.title + ' (' + e.event_code + ') and would like to know more.') + '" target="_blank" rel="noopener">Reach us on WhatsApp</a></div></div></section>' +
+    '<section><div class="wrap cta"><div class="stack" style="gap:6px"><p class="eyebrow">' + cta[0] + '</p><h3>' + cta[1] + '</h3></div><div class="row">' + (CONFIG.SHOW_FORMS ? '<a class="btn" href="#enquire" id="ctaBtn">' + cta[2] + '</a>' : '') + '<a class="btn-o" href="' + waLink('Hello Divyanjali, I saw ' + e.title + ' (' + e.event_code + ') and would like to know more.') + '"' + (CONFIG.WHATSAPP ? ' target="_blank" rel="noopener">Reach us on WhatsApp' : '>Ask us about it') + '</a></div></div></section>' +
     (more.length ? '<section class="alt"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">More events</p><h2>Coming up</h2></div><a class="btn-o" href="#calendar">Full calendar</a></div><div class="cards">' + more.map(card).join('') + '</div></div></section>' : '');
 
   if ($('#ctaBtn')) $('#ctaBtn').addEventListener('click', () => { state.prefill = { type: cta[3], from: e.event_code, msg: 'About: ' + e.title }; });
@@ -866,7 +866,7 @@ $('#dlg').addEventListener('click', (ev) => { if (ev.target === $('#dlg')) $('#d
   document.querySelectorAll('[data-show]').forEach((el) => { el.hidden = !(el.dataset.show === 'past' ? CONFIG.SHOW_PAST : CONFIG.SHOW_FORMS); });
   $('#season').textContent = CONFIG.SEASON;
   $('#fAddr').textContent = CONFIG.ADDRESS;
-  $('#fWa').textContent = 'WhatsApp +' + CONFIG.WHATSAPP;
+  if (CONFIG.WHATSAPP) $('#fWa').textContent = 'WhatsApp +' + CONFIG.WHATSAPP;
   $('#waFloat').href = waLink('Hello Divyanjali');
   const feed = CONFIG.SITE_URL + '/calendar.ics', webcal = feed.replace(/^https?:/, 'webcal:');
   $('#subUrl').textContent = feed;
