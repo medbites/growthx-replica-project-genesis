@@ -1350,3 +1350,8 @@ section[id],.fb-sec{scroll-margin-top:96px}
 .bio-photo.por{aspect-ratio:514/458!important;background:#A98C54}
 .bio-photo.por img{object-position:50% 30%}
 @media (min-width:860px){.hb-vids{grid-template-columns:1.6fr 1fr;grid-template-rows:auto auto}.hb-vids .hl-i.big{grid-row:1/span 2}}
+
+/* ===== Header: the logo never shrinks; the full menu shows only where it fits ===== */
+.top .logo{flex:none}
+.top .nav{min-width:0}
+@media (max-width:1180px){.nav .hide-m{display:none}.menu{display:block}}
