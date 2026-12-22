@@ -326,7 +326,7 @@ def home():
 <section class="alt classes"><div class="wrap">
   <div class="cls-head">
     <div class="stack" style="gap:12px"><h2>Find your class</h2><p class="muted">Technique, abhinaya, laya and theory, taught in small batches. Tap a card, then book a trial.</p><a class="btn-o" href="/learn" style="align-self:flex-start">All about classes</a></div>
-    <figure class="cls-group" aria-hidden="false"><img src="/assets/img/dancers-group.webp" alt="Students of Divyanjali in Bharatanatyam poses" width="1241" height="612" loading="lazy"></figure>
+    <figure class="cls-group" aria-hidden="false"><img src="/assets/img/dancers-group.webp" alt="Students of Divyanjali in Bharatanatyam poses" width="1161" height="408" loading="lazy"></figure>
   </div>
   <div class="cards" id="classCards">{cards}</div>
   <div class="cc-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
@@ -601,7 +601,7 @@ def about():
     <ul class="ab-facts"><li><b>1994</b><span>founded</span></li><li><b>2011</b><span>registered trust</span></li><li><b>71</b><span>arangetrams</span></li></ul>
     <div class="row"><a class="btn" href="/learn">Join a class</a><a class="btn-o" href="/30-years">Our 30 years</a></div>
   </div>
-  <figure class="ab-photo"><img src="/assets/img/dancers-group.webp" alt="Divyanjali dancers together on stage" width="1161" height="541" fetchpriority="high"></figure>
+  <figure class="ab-photo"><img src="/assets/img/dancers-group.webp" alt="Divyanjali dancers together on stage" width="1161" height="408" fetchpriority="high"></figure>
 </div></section>
 
 <section class="alt"><div class="wrap">
@@ -1112,7 +1112,7 @@ def learn():
     <p class="lead">Classes for children, teens and adults in CIT Nagar, Chennai, and live online classes from Chennai for students abroad. Laya, abhinaya and theory come with every class.</p>
     <div class="row"><a class="btn" href="#finder">Find your class</a><a class="btn-o" data-wa="Hello Divyanjali, I would like to know about Bharatanatyam classes." href="#">WhatsApp us</a></div>
   </div>
-  <figure class="ln-photo"><img src="/assets/img/dancers-group.webp" alt="Divyanjali students on stage" width="1161" height="541" fetchpriority="high"></figure>
+  <figure class="ln-photo"><img src="/assets/img/dancers-group.webp" alt="Divyanjali students on stage" width="1161" height="408" fetchpriority="high"></figure>
 </div></section>
 
 <section class="alt" id="finder"><div class="wrap">
@@ -1269,7 +1269,7 @@ def gallery_items():
 def gallery():
     items = gallery_items()
     with_photos = [p for p in PRODUCTIONS if prod_key(p) in PROD_PHOTOS]
-    family = [('dancers-group.webp', 'Divyanjali dancers together', 1161, 541), ('founders-together.webp', 'Sri B.P. Haribabu and Dr. S. Divyasena', 1200, 993),
+    family = [("dancers-group.webp", "Divyanjali dancers together", 1161, 408), ('founders-together.webp', 'Sri B.P. Haribabu and Dr. S. Divyasena', 1200, 993),
               ('divyasena-portrait.webp', 'Dr. S. Divyasena', 1053, 692)]
     tiles = ''.join(f'<figure class="ph pg-i" data-cat="{e(t)}"><img src="/assets/img/{f}" alt="{e(t)}" width="{w}" height="{h}" loading="lazy"><figcaption>{e(t)}</figcaption></figure>' for key, t, f, w, h, n in items)
     tiles += ''.join(f'<figure class="ph pg-i" data-cat="Divyanjali family"><img src="/assets/img/{f}" alt="{e(t)}" width="{w}" height="{h}" loading="lazy"><figcaption>{e(t)}</figcaption></figure>' for f, t, w, h in family)
