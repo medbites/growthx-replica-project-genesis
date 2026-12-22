@@ -687,8 +687,10 @@ $$('form[data-enquiry]').forEach((f) => {
   let m = { youtube: [], instagram: [] };
   try { m = await (await fetch('/assets/media.json', { cache: 'no-cache' })).json(); } catch (err) { /* keep empty */ }
   if (yt) {
-    yt.innerHTML = (m.youtube || []).map((v) => '<a class="yt" data-cat="Videos|' + esc(v.cat || '') + '" href="' + esc(v.link) + '" data-yt="' + esc(v.link) + '" aria-label="Play: ' + esc(v.title) + '"><span class="cap">' + esc(v.title) + '</span></a>').join('')
-      + '<a class="ig" href="https://www.youtube.com/channel/UCLPvhdH5qXt0R4IyDt1eSHg" target="_blank" rel="noopener" style="aspect-ratio:16/9"><b>More on our YouTube channel ›</b></a>';
+    const when = (d) => { if (!d) return ''; const [y, mo] = d.split('-').map(Number); return mo ? new Date(y, mo - 1).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }) : String(y); };
+    yt.innerHTML = (m.youtube || []).map((v) => '<figure class="vc" data-cat="Videos|' + esc(v.cat || '') + '"><a class="yt" href="' + esc(v.link) + '" data-yt="' + esc(v.link) + '" aria-label="Play: ' + esc(v.title) + '"><span class="cap">' + esc(v.title) + '</span></a>'
+      + '<figcaption><b>' + esc(v.title) + '</b><span>' + esc([v.cat, when(v.date)].filter(Boolean).join(' · ')) + '</span></figcaption></figure>').join('')
+      + '<a class="ig vc-more" href="https://www.youtube.com/channel/UCLPvhdH5qXt0R4IyDt1eSHg" target="_blank" rel="noopener"><b>More on our YouTube channel ›</b></a>';
     $$('.yt[data-yt]', yt).forEach((b) => { const id = ytId(b.dataset.yt); b.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)'; b.insertAdjacentHTML('afterbegin', '<span class="play" aria-hidden="true"></span>'); });
   }
   if (ig) {

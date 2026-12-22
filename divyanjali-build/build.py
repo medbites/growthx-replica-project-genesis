@@ -241,6 +241,14 @@ KIND_WORDS = [  # word for word from the Souvenir 2026; pg is the page in the fl
     ("The hallmark of Divyasena's dance productions are the creativity in thematic shows, excellent choreography and execution.", 'Smt. Chitra Ramaswamy', 'New Jersey, USA', 34),
 ]
 
+HIGHLIGHTS = [  # Dr. S. Divyasena on the Divyanjali YouTube channel
+    ('UBrVYS8NwZk', 'Dance of Devotion', 'Acharya Dr. S. Divyasena · 30th year celebration'),
+    ('aIlJ63zRRZI', 'Thiruppugazh', 'Dr. S. Divyasena · 2026'),
+    ('CcyMr5x05l8', 'Trio Bharatanatyam', 'With Shabin Bright and Upanisha K · 2025'),
+    ('VOdb99DTnrw', '30 years of Divyanjali', 'The story of the school · 2024'),
+    ('CeX53ikBGHw', 'The 30th year annual day', 'Divyanjali on stage · 2024'),
+]
+
 def home():
     feat = [p for p in PRODUCTIONS if p['slug'] in ('hanumath-margam', 'andal-vaibhavam', 'thirumurugaatrupadai', 'dasavatharam')]
     def bento(p, i):
@@ -344,6 +352,10 @@ def home():
 <section class="dark"><div class="wrap split">
   <div class="stack"><h2>How well do you know Bharatanatyam?</h2><p class="muted">Natya IQ: a quick quiz, a tala calculator and a mudra and rasa match. Share your score card.</p><div class="row"><a class="btn" href="/natya-iq">Take the quiz</a></div></div>
   {ph('home-natyaiq.jpg', 'Natya IQ share card', '1080×1080', 'sq')}
+</div></section>
+<section class="alt hl-sec"><div class="wrap">
+  {head('Watch Dr. S. Divyasena', 'Highlights from the stage', '<a class="btn-o" href="/gallery#videos">All videos</a>')}
+  <div class="hl">{''.join(f'<div class="hl-i{" big" if i == 0 else ""}">{yt("https://www.youtube.com/watch?v=" + vid, t)}<p><b>{e(t)}</b><span>{e(d)}</span></p></div>' for i, (vid, t, d) in enumerate(HIGHLIGHTS))}</div>
 </div></section>
 <section><div class="wrap">{head('Kind words', 'From fellow artists', '<a class="btn-o" href="/30-years#messages">All messages</a>')}
   <p class="muted bio-sub">From the messages in the Souvenir 2026. Swipe for more.</p>
@@ -1279,14 +1291,19 @@ def gallery():
 <section class="gl-hero"><div class="wrap">
   <p class="eyebrow">Gallery</p>
   <h1>Thirty years on stage</h1>
-  <p class="lead">{len(items)} stage photos from {len(with_photos)} productions, with videos below. Tap a photo to see it full size; use the arrows or swipe for the next.</p>
+  <p class="lead">Videos from our YouTube channel, then {len(items)} stage photos from {len(with_photos)} productions. Tap any of them to watch or see it full size.</p><div class="row"><a class="btn" href="#videos">Videos</a><a class="btn-o" href="#photos">Photos</a></div>
 </div></section>
-<section class="gl-sec"><div class="wrap">
+<section class="gl-sec" id="videos"><div class="wrap">
+  {head('Videos', 'Watch on stage', '<a class="btn-o" href="https://www.youtube.com/channel/UCLPvhdH5qXt0R4IyDt1eSHg" target="_blank" rel="noopener">YouTube channel</a>')}
+  <div class="chipbar gl-chips" data-filter="#ytList">{''.join(f'<button class="chip" type="button" data-f="{e(c)}" aria-pressed="{str(c == "All").lower()}">{e(c)}</button>' for c in ['All', 'Dr. S. Divyasena', 'Performances', '30 Years', 'Students'])}</div>
+  <div class="vgrid" id="ytList"></div>
+</div></section>
+<section class="alt gl-sec" id="photos"><div class="wrap">
+  {head('Photos', 'From the souvenir')}
   <div class="chipbar gl-chips" data-filter="#glGrid">{''.join(f'<button class="chip" type="button" data-f="{e(c)}" aria-pressed="{str(c == "All").lower()}">{e(c)}</button>' for c in chips)}</div>
   <div class="pg gl-grid" id="glGrid" data-gallery>{tiles}</div>
   <p class="muted" style="margin-top:14px">Photos from the Divyanjali Souvenir 2026. More photos from classes, arangetrams and the Dance Season are coming.</p>
 </div></section>
-<section class="alt"><div class="wrap">{head('Videos', 'Watch on stage', '<a class="btn-o" href="https://www.youtube.com/channel/UCLPvhdH5qXt0R4IyDt1eSHg" target="_blank" rel="noopener">YouTube channel</a>')}<div class="vids" id="ytList"></div></div></section>
 <section><div class="wrap">{head('Instagram', 'Reels and posts', '<a class="btn-o" href="https://www.instagram.com/divyanjalidance/" target="_blank" rel="noopener">Follow on Instagram</a>')}<div class="tiles" id="igList"></div></div></section>
 ''', extra_head=f'<meta property="og:image" content="/assets/img/{items[0][2]}">\n<link rel="canonical" href="/gallery">\n' if items else '')
 
