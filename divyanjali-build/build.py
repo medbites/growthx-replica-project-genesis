@@ -650,7 +650,7 @@ def about():
   {head('The trust', 'The people behind Divyanjali')}
   <div class="trust">
     <a class="tr reveal" href="/divyasena"><img src="/assets/img/divyasena-portrait.webp" alt="Dr. S. Divyasena" width="1053" height="692" loading="lazy" style="object-position:32% 40%"><span class="tr-r">Founder and Managing Trustee</span><b>Dr. S. Divyasena</b><span class="tr-d">Dancer, choreographer, nattuvanar and guru</span><span class="tr-go">Her profile ›</span></a>
-    <a class="tr reveal" href="/haribabu" style="--i:1"><img src="/assets/img/haribabu-portrait.webp" alt="Sri B.P. Haribabu" width="555" height="820" loading="lazy" style="object-position:50% 18%"><span class="tr-r">Secretary and Trustee</span><b>Sri B.P. Haribabu</b><span class="tr-d">Mridangam artist, nattuvanar and rhythm composer</span><span class="tr-go">His profile ›</span></a>
+    <a class="tr reveal" href="/haribabu" style="--i:1"><img src="/assets/img/haribabu-mridangam.webp" alt="Sri B.P. Haribabu with his mridangam" width="514" height="458" loading="lazy" style="object-position:36% 18%"><span class="tr-r">Secretary and Trustee</span><b>Sri B.P. Haribabu</b><span class="tr-d">Mridangam artist, nattuvanar and rhythm composer</span><span class="tr-go">His profile ›</span></a>
     <div class="tr reveal" style="--i:2"><img src="/assets/img/lakshmi.webp" alt="Smt. S. Lakshmi" width="300" height="300" loading="lazy" style="object-position:50% 30%"><span class="tr-r">Treasurer and Trustee</span><b>Smt. S. Lakshmi</b><span class="tr-d">Trustee of Divyanjali</span></div>
   </div>
 </div></section>
@@ -692,9 +692,9 @@ def haribabu():
              ('Dr. P. Ramaa, singer', 'We have been working together since 35 years.', 26)]
     book_q = [('Dr. Padma Subrahmanyam', 'I am sure the book written by Sri. Haribabu on Rhythm will be a valuable addition to the world of music and dance.', 16),
               ('Smt. Vasanthalakshmi Narasimhachari', 'True to the title, I am sure the book will be a reflection of your vast experience, both as a much sought-after Mridangam player and a composer in the field of Bharatanatyam.', 22)]
-    tabs = [('profile', 'Profile'), ('gurus', 'Gurus'), ('craft', 'His craft'), ('tala', 'Try a tala'), ('book', 'His book'), ('peers', 'Peers')]
+    tabs = [('profile', 'Profile'), ('gurus', 'Gurus'), ('craft', 'His craft'), ('videos', 'Videos'), ('tala', 'Try a tala'), ('book', 'His book'), ('peers', 'Peers')]
     ld = {'@context': 'https://schema.org', '@type': 'Person', 'name': 'B. P. Haribabu', 'honorificPrefix': 'Sri',
-          'jobTitle': 'Mridangam artist, nattuvanar and rhythm composer', 'image': '/assets/img/haribabu-portrait.webp',
+          'jobTitle': 'Mridangam artist, nattuvanar and rhythm composer', 'image': '/assets/img/haribabu-mridangam.webp',
           'award': 'Vaadhya Visharadha', 'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'Tamil Nadu Government Music College'},
           'worksFor': {'@type': 'DanceGroup', 'name': 'Divyanjali', 'foundingDate': '1994'}, 'spouse': {'@type': 'Person', 'name': 'Dr. S. Divyasena'},
           'knowsAbout': ['Mridangam', 'Pakhawaj', 'Nattuvangam', 'Rhythm composition', 'Bharatanatyam', 'Kuchipudi']}
@@ -703,7 +703,7 @@ def haribabu():
 {crumbs(('About', '/about'), ('Sri B.P. Haribabu', None))}
 <article class="bio">
 <header class="bio-hero"><div class="wrap bio-hero-in">
-  <figure class="bio-photo por"><img src="/assets/img/haribabu-portrait.webp" alt="Sri B.P. Haribabu" width="555" height="820" fetchpriority="high"></figure>
+  <figure class="bio-photo por"><img src="/assets/img/haribabu-mridangam.webp" alt="Sri B.P. Haribabu with his mridangam" width="514" height="458" fetchpriority="high"></figure>
   <div class="bio-id">
     <p class="cv-role">Vaadhya Visharadha · Secretary-Trustee of Divyanjali</p>
     <h1>Sri B.P. Haribabu</h1>
@@ -757,6 +757,17 @@ def haribabu():
   </ol>
 </div></section>
 
+<section id="videos" class="bio-sec"><div class="wrap">
+  <h2>Rhythm on video</h2>
+  <p class="bio-sub">His journey with the mridangam, and the rhythm he brings to Divyanjali's stage. Tap to play.</p>
+  <div class="hl hb-vids">
+    <div class="hl-i big">{yt('https://www.youtube.com/watch?v=KoqTjv1Utqc', 'The artistic journey of Sri B.P. Haribabu')}<p><b>The artistic journey of Sri B.P. Haribabu</b><span>Divyanjali · 30th year celebration · 2024</span></p></div>
+    <div class="hl-i">{yt('https://www.youtube.com/watch?v=CeX53ikBGHw', 'The 30th year annual day')}<p><b>The 30th year annual day</b><span>Divyanjali on stage · 2024</span></p></div>
+    <div class="hl-i">{yt('https://www.youtube.com/watch?v=VOdb99DTnrw', '30 years of Divyanjali')}<p><b>30 years of Divyanjali</b><span>The story of the school · 2024</span></p></div>
+  </div>
+  <div class="row" style="margin-top:18px"><a class="btn-o" href="/productions/laya-thrayam">Laya Thrayam, a production built on rhythm</a><a class="btn-o" href="/gallery#videos">All videos</a></div>
+</div></section>
+
 <section id="tala" class="bio-sec alt"><div class="wrap">
   <h2>Try a tala</h2>
   <p class="bio-sub">Every Divyanjali student learns to keep the tala with their hands. Press play and count along: clap, then the fingers, then clap and wave.</p>
@@ -801,7 +812,7 @@ def haribabu():
 ])}
 {cta('Book Sri Haribabu', 'Mridangam and nattuvangam for performances, arangetrams and productions.', 'Send an enquiry', '/book?type=Performance+booking', 'Hello Divyanjali, I would like to book Sri Haribabu.')}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-''', extra_head='<meta property="og:image" content="/assets/img/haribabu-portrait.webp">\n<meta property="og:type" content="profile">\n<link rel="canonical" href="/haribabu">\n')
+''', extra_head='<meta property="og:image" content="/assets/img/haribabu-mridangam.webp">\n<meta property="og:type" content="profile">\n<link rel="canonical" href="/haribabu">\n')
 
 # ---------------------------------------------------------------- students (from the Souvenir 2026, pages 50 to 55)
 STUDENTS = json.load(open(os.path.join(ROOT, 'students.json'), encoding='utf-8'))
@@ -1124,7 +1135,7 @@ def learn():
     by = {p['slug']: p for p in STUDENTS}
     fac = [by[s] for s in FACULTY_SLUGS if s in by]
     teachers = ('<a class="fc reveal" href="/divyasena"><span class="face"><img src="/assets/img/divyasena-portrait.webp" alt="Dr. S. Divyasena" loading="lazy" width="360" height="360" style="object-position:32% 40%"></span><b>Dr. S. Divyasena</b><span>Founder and guru</span></a>'
-                '<a class="fc reveal" href="/haribabu" style="--i:1"><span class="face"><img src="/assets/img/haribabu-portrait.webp" alt="Sri B.P. Haribabu" loading="lazy" width="360" height="360" style="object-position:50% 18%"></span><b>Sri B.P. Haribabu</b><span>Laya, rhythm</span></a>'
+                '<a class="fc reveal" href="/haribabu" style="--i:1"><span class="face"><img src="/assets/img/haribabu-mridangam.webp" alt="Sri B.P. Haribabu" loading="lazy" width="360" height="360" style="object-position:36% 18%"></span><b>Sri B.P. Haribabu</b><span>Laya, rhythm</span></a>'
                 + ''.join(f'<a class="fc reveal" href="/students/{p["slug"]}" style="--i:{i + 2}">{st_face(p)}<b>{e(p["display"])}</b><span>Faculty</span></a>' for i, p in enumerate(fac)))
     q = lambda name, label, opts: (f'<fieldset class="fd-q" data-q="{name}"><legend>{label}</legend><div class="fd-o">'
         + ''.join(f'<button type="button" data-v="{e(v)}" aria-pressed="false">{icon(ic)}<b>{e(t)}</b><small>{e(s)}</small></button>' for v, ic, t, s in opts) + '</div></fieldset>')

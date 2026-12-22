@@ -1347,3 +1347,6 @@ section[id],.fb-sec{scroll-margin-top:96px}
 @media (hover:hover){.ig-t:hover img{transform:scale(1.06);opacity:.85}}
 .ig-posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin-top:14px}
 .ig-posts[hidden]{display:none}
+.bio-photo.por{aspect-ratio:514/458!important;background:#A98C54}
+.bio-photo.por img{object-position:50% 30%}
+@media (min-width:860px){.hb-vids{grid-template-columns:1.6fr 1fr;grid-template-rows:auto auto}.hb-vids .hl-i.big{grid-row:1/span 2}}

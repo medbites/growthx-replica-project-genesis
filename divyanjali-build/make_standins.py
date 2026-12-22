@@ -20,7 +20,7 @@ SANS = '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
 
 # Slots the real photos already cover; the crop keeps the face in frame.
 PORTRAITS = {'home-divyasena.jpg': ('divyasena-portrait.webp', (0.32, 0.40)),
-             'home-haribabu.jpg': ('haribabu-portrait.webp', (0.5, 0.18))}
+             'home-haribabu.jpg': ('haribabu-mridangam.webp', (0.52, 0.4))}
 # Words for the cards that are not productions.
 CARDS = {'home-natyaiq.jpg': ('Divyanjali', 'Natya IQ', 'Test what you know about Bharatanatyam'),
          'flood-before.jpg': ('2015', 'The flood', 'The workspace under seven feet of water'),
@@ -34,6 +34,8 @@ SKIP = ('.png',)  # book mock-ups: the 3D book on the page already stands in for
 def cover(src, size, focus):
     im = Image.open(src).convert('RGB')
     w, h = size
+    k = min(1, im.width / w, im.height / h)  # never enlarge a small photo: keep the shape, shrink the size
+    w, h = round(w * k), round(h * k)
     s = max(w / im.width, h / im.height)
     im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
     x = min(max(0, round(im.width * focus[0] - w / 2)), im.width - w)
