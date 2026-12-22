@@ -41,3 +41,25 @@ Videos and Instagram posts for the Gallery: edit `divyanjali-site/assets/media.j
 | `store-nrithyaharam.jpg` | cover · Nrithyaharam | 1000×1000 | /store |
 | `store-essence.jpg` | cover · Essence and Essentials of Dance | 1000×1000 | /store |
 | `store-duta-mahima.jpg` | cover · Duta Mahima | 1000×1000 | /store |
+
+## Stand-ins for now
+
+These slots show a temporary image (a title card or an existing portrait). Upload the real photo with the same file name and it replaces the stand-in.
+
+- `flood-after.jpg`
+- `flood-before.jpg`
+- `home-divyasena.jpg`
+- `home-haribabu.jpg`
+- `home-natyaiq.jpg`
+- `prod-hanumath-margam.jpg`
+- `prod-krishna-leela.jpg`
+- `prod-krishna-margam.jpg`
+- `prod-laya-nrityam.jpg`
+- `prod-moondrum-moondrum-moondru.jpg`
+- `prod-ramana-vaibhavam.jpg`
+- `prod-rukmini-vivaham.jpg`
+- `prod-sakthi-prabhavam.jpg`
+- `prod-veeram.jpg`
+- `store-duta-mahima.jpg`
+- `store-essence.jpg`
+- `store-nrithyaharam.jpg`
