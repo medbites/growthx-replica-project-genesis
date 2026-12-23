@@ -134,6 +134,11 @@ FOOTER = '''<footer>
 WA = '<a class="wa" data-wa="Hello Divyanjali" href="#" aria-label="Chat with Divyanjali on WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/></svg></a>'
 
 SITE_URL = 'https://divyanjali.in'
+# PostHog: paste the project key (starts with phc_) and pick the host for the account's region.
+# US: https://us.i.posthog.com   EU: https://eu.i.posthog.com   Empty key = PostHog off.
+POSTHOG_KEY = ''
+POSTHOG_HOST = 'https://us.i.posthog.com'
+PH_TAG = (f'<script>window.DV_PH={{key:"{POSTHOG_KEY}",host:"{POSTHOG_HOST}"}}</script>\n<script defer src="/assets/ph.js"></script>\n' if POSTHOG_KEY else '')
 SHARE_IMAGE = '/assets/img/prod-andal-vaibhavam.jpg'
 NOINDEX = ('/404', '/thank-you')
 INDEXED = []  # every page written, for sitemap.xml
@@ -198,6 +203,7 @@ def page(path, title, desc, body, extra_head='', scripts=''):
 {WA}
 <script src="/assets/site.js" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
+{PH_TAG}
 {scripts}</body>
 </html>
 '''
@@ -1473,6 +1479,9 @@ def natya_iq():
 def simple(path, title, h1, text, buttons):
     return page(path, title, text, f'<section style="padding-block:clamp(64px,12vw,140px)"><div class="wrap stack" style="max-width:720px"><h1>{h1}</h1><p class="lead">{text}</p><div class="row">{buttons}</div></div></section>')
 
+PH_NOTE = ('<h3>How visitors use the site</h3><p>We use PostHog to see how the site is used, for example which buttons are tapped and where visitors get stuck, so we can make it easier to use. PostHog may record anonymous sessions; everything typed into our forms is hidden from these recordings.</p>' if POSTHOG_KEY else '')
+
+
 def privacy():
     return page('/privacy', 'Privacy · Divyanjali', 'How Divyanjali uses the details you send through this website.', f'''
 <section><div class="wrap prose"><p class="eyebrow">Privacy</p><h1>Privacy</h1>
@@ -1480,7 +1489,7 @@ def privacy():
 <h3>What we collect</h3><p>Only what you type into our forms: your name, WhatsApp number, email if you give it, and your message. Wishes and feedback on event pages also include your city and, if you choose, a rating.</p>
 <h3>Where it is kept</h3><p>Form entries are saved in a private Google Sheet used only by the Divyanjali team. Wishes are shown on an event page only if you tick "show my message" and the team approves it.</p>
 <h3>How we use it</h3><p>To reply to you, usually on WhatsApp, and to pass your wishes to the artist. We do not sell or share your details.</p>
-<h3>Visitor counts</h3><p>We use Vercel Web Analytics to count visits: which pages are opened, the country, and the type of device and browser. It uses no cookies and does not identify you.</p>
+<h3>Visitor counts</h3><p>We use Vercel Web Analytics to count visits: which pages are opened, the country, and the type of device and browser. It uses no cookies and does not identify you.</p>{PH_NOTE}
 <h3>Videos and posts</h3><p>YouTube and Instagram content loads only when you tap to play it; those services then apply their own privacy policies.</p>
 <h3>Deleting your details</h3><p>Message us on <a data-wa="Hello Divyanjali, please delete my details." href="#">WhatsApp</a> and we will remove them.</p>
 </div></section>''')
