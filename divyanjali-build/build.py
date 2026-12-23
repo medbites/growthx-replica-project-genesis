@@ -294,6 +294,27 @@ HIGHLIGHTS = [  # Dr. S. Divyasena on the Divyanjali YouTube channel
     ('CeX53ikBGHw', 'The 30th year annual day', 'Divyanjali on stage · 2024'),
 ]
 
+ARANGETRAM = [  # each slide: (photo slot, stand-in shown until it is uploaded, kicker, title, text)
+    ('arangetram-1.jpg', '/assets/img/dancers-group.webp', 'The arangetram', '71 arangetrams', 'Divyanjali has conducted 71 arangetrams, including one abroad. Each one is a dancer\'s first full solo recital, before family, gurus and rasikas.'),
+    ('arangetram-2.jpg', '/assets/img/prod/pannum-bharathamum-1.jpg', 'Years in the making', 'From the first adavu to the full margam', 'Adavus, first items, the varnam, padams and the thillana: step by step, the dancer builds a whole evening of Bharatanatyam.'),
+    ('arangetram-3.jpg', '/assets/img/divyasena-portrait.webp', 'Guided by the guru', 'When the dancer is ready', 'Dr. S. Divyasena decides when a student is ready, and shapes the margam around the dancer.'),
+    ('arangetram-4.jpg', '/assets/img/prod/andal-vaibhavam-1.jpg', 'Your turn', 'Planning an arangetram?', 'Tell us about the dancer and the training so far. We will plan the road to the stage with you.'),
+]
+
+
+def arangetram_slides():
+    slides = ''.join(
+        f'<article class="ar-s{" on" if i == 0 else ""}" aria-roledescription="slide" aria-label="{i + 1} of {len(ARANGETRAM)}"{"" if i == 0 else " hidden"}>'
+        f'<figure class="ph ar-ph" data-src="/assets/img/{f}" data-full="{fb}" data-alt="{e(t)}"></figure>'
+        f'<div class="ar-c"><p class="eyebrow">{e(k)}</p><h3>{e(t)}</h3><p>{e(d)}</p>'
+        + (f'<div class="row"><a class="btn" href="/learn#finder">Start planning</a><a class="btn-o" data-wa="Hello Divyanjali, I would like to know about an arangetram." href="#">Ask us</a></div>' if i == len(ARANGETRAM) - 1 else '')
+        + '</div></article>' for i, (f, fb, k, t, d) in enumerate(ARANGETRAM))
+    dots = ''.join(f'<button type="button" aria-label="Slide {i + 1}"{" aria-current=\"true\"" if i == 0 else ""}></button>' for i in range(len(ARANGETRAM)))
+    return (f'<section class="alt ar-sec"><div class="wrap"><div class="ar" data-slides aria-roledescription="carousel" aria-label="The arangetram at Divyanjali">{slides}'
+            f'<div class="ar-nav"><button type="button" class="ar-b" data-d="-1" aria-label="Previous slide">‹</button><div class="ar-dots">{dots}</div>'
+            f'<button type="button" class="ar-b" data-d="1" aria-label="Next slide">›</button></div></div></div></section>')
+
+
 def home():
     feat = [p for p in PRODUCTIONS if p['slug'] in ('hanumath-margam', 'andal-vaibhavam', 'thirumurugaatrupadai', 'dasavatharam')]
     def bento(p, i):
@@ -365,13 +386,7 @@ def home():
     <div class="thumbs" id="thumbs"></div>
   </div>
 </div></section>
-<section class="alt"><div class="wrap">
-  <div class="sec-head"><div><h2>Two gurus, one stage</h2></div></div>
-  <div class="duo">
-    <a class="duo-i reveal" href="/divyasena">{ph('home-divyasena.jpg', 'Dr. S. Divyasena, portrait', '1200×1500', 'tall')}<span class="duo-t"><b>Dr. S. Divyasena</b><span>Founder · Natyacharya · Doordarshan A grade artist</span><span class="muted">Dancer, choreographer and nattuvanar. More than twenty productions in India and abroad.</span></span></a>
-    <a class="duo-i off reveal" href="/haribabu">{ph('home-haribabu.jpg', 'Sri B.P. Haribabu with mridangam', '1200×1500', 'tall')}<span class="duo-t"><b>Sri B.P. Haribabu</b><span>Mridangam · nattuvangam · rhythm composer</span><span class="muted">Over 85 tours to some 20 countries. He teaches laya, rhythm, as a subject of its own.</span></span></a>
-  </div>
-</div></section>
+{arangetram_slides()}
 <section><div class="wrap">
   <div class="sec-head"><div><h2>Enchanting choreographies</h2></div><a class="btn-o" href="/choreographies">All {len(PRODUCTIONS)} productions</a></div>
   <div class="bento">{''.join(bento(p, i) for i, p in enumerate(feat))}</div>
@@ -407,6 +422,13 @@ def home():
   <div class="soc-cards">{''.join(f'<a class="soc-c {ic}" href="{u}" target="_blank" rel="noopener">{icon(ic)}<span><small>{n}</small><b>{h}</b><em>{d}</em></span><i>Follow ›</i></a>' for (n, ic, u, h, _), d in zip(SOCIAL, ['Reels from class, rehearsals and the stage', 'News, events and photos from the school', '17 videos: performances, students and the 30-year story']))}</div>
   <div class="ig-wall">{''.join(f'<a class="ig-t" href="{SOCIAL[0][2]}" target="_blank" rel="noopener" aria-label="More on Instagram"><img src="/assets/img/{f}" alt="{e(t)} on stage" loading="lazy" width="{w}" height="{h}">{icon("instagram-logo")}</a>' for key, t, f, w, h, n in [x for x in gallery_items() if x[5] == 0][:6])}</div>
   <div class="ig-posts" id="igHome" hidden></div>
+</div></section>
+<section class="gurus-mini"><div class="wrap">
+  <p class="eyebrow">Two gurus, one stage</p>
+  <div class="gm">
+    <a class="gm-i" href="/divyasena"><img src="/assets/img/divyasena-portrait.webp" alt="Dr. S. Divyasena" width="1053" height="692" loading="lazy" style="object-position:32% 40%"><span><b>Dr. S. Divyasena</b><small>Founder · Natyacharya · Doordarshan A grade artist</small></span><i>›</i></a>
+    <a class="gm-i" href="/haribabu"><img src="/assets/img/haribabu-face.webp" alt="Sri B.P. Haribabu" width="240" height="240" loading="lazy"><span><b>Sri B.P. Haribabu</b><small>Mridangam · nattuvangam · rhythm composer</small></span><i>›</i></a>
+  </div>
 </div></section>
 <section><div class="wrap">{head('Kind words', 'From fellow artists', '<a class="btn-o" href="/30-years#messages">All messages</a>')}
   <p class="muted bio-sub">From the messages in the Souvenir 2026. Swipe for more.</p>

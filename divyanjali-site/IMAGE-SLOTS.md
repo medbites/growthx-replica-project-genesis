@@ -7,8 +7,6 @@ Videos and Instagram posts for the Gallery: edit `divyanjali-site/assets/media.j
 
 | File name | What to show | Size (px) | Page |
 |---|---|---|---|
-| `home-divyasena.jpg` | Dr. S. Divyasena, portrait | 1200×1500 | / |
-| `home-haribabu.jpg` | Sri B.P. Haribabu with mridangam | 1200×1500 | / |
 | `prod-hanumath-margam.jpg` | poster · Hanumath Margam | 1200×1500 | / |
 | `prod-thirumurugaatrupadai.jpg` | poster · Thirumurugaatrupadai | 1500×900 | / |
 | `prod-dasavatharam.jpg` | poster · Dasavatharam | 1500×900 | / |

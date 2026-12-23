@@ -866,3 +866,27 @@ addEventListener('load', () => {
   const el = id && !id.includes('=') && document.getElementById(id);
   if (el) el.scrollIntoView({ block: 'start' });
 });
+
+/* ----- Home: the arangetram slides. Arrows, dots, swipe and keys; moves on by itself unless the visitor prefers less motion ----- */
+(function arangetramSlides() {
+  const box = $('[data-slides]'); if (!box) return;
+  const slides = $$('.ar-s', box), dots = $$('.ar-dots button', box);
+  let i = 0, timer = null;
+  function show(n) {
+    slides[i].classList.remove('on'); slides[i].hidden = true; dots[i].removeAttribute('aria-current');
+    i = (n + slides.length) % slides.length;
+    slides[i].hidden = false; void slides[i].offsetWidth; slides[i].classList.add('on'); dots[i].setAttribute('aria-current', 'true');
+  }
+  const play = () => { if (!reduceMotion && !timer) timer = setInterval(() => show(i + 1), 6000); };
+  const stop = () => { clearInterval(timer); timer = null; };
+  $$('[data-d]', box).forEach((b) => b.addEventListener('click', () => { stop(); show(i + Number(b.dataset.d)); }));
+  dots.forEach((d, n) => d.addEventListener('click', () => { stop(); show(n); }));
+  box.addEventListener('keydown', (ev) => { if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { stop(); show(i + (ev.key === 'ArrowRight' ? 1 : -1)); } });
+  let x0 = null;
+  box.addEventListener('touchstart', (ev) => { x0 = ev.touches[0].clientX; stop(); }, { passive: true });
+  box.addEventListener('touchend', (ev) => { if (x0 === null) return; const dx = ev.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 45) show(i + (dx < 0 ? 1 : -1)); }, { passive: true });
+  box.addEventListener('mouseenter', stop); box.addEventListener('mouseleave', play);
+  box.addEventListener('focusin', stop);
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((en) => (en.isIntersecting ? play() : stop()))).observe(box);
+  else play();
+})();
