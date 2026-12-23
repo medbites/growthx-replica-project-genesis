@@ -559,9 +559,11 @@ $$('form[data-enquiry]').forEach((f) => {
   const prep = (list) => (list || []).map((x) => {
     const start = new Date(x.date + 'T' + String(x.start_time || '00:00').slice(0, 5) + ':00+05:30');
     return Object.assign({}, x, { start, end: new Date(start.getTime() + durMin(x.duration) * 60000), mode: x.mode || 'In person', type: x.type || 'Performance' });
-  }).filter((x) => x.event_code && !isNaN(x.start) && x.end > now).sort((a, b) => a.start - b.start);
+  }).filter((x) => x.event_code && !isNaN(x.start));
+  const upcoming = (list) => prep(list).filter((x) => x.end > now).sort((a, b) => a.start - b.start);
+  const recentPast = (list) => prep(list).filter((x) => x.end <= now).sort((a, b) => b.start - a.start).slice(0, 4);
 
-  let evs = [], idx = 0, month = null, tick = null;
+  let evs = [], idx = 0, month = null, tick = null, recent = false;  // recent: nothing upcoming, so the latest past events show
   const monthOf = (x) => [Number(fmt(x.start, { year: 'numeric' })), Number(fmt(x.start, { month: 'numeric' })) - 1];
 
   /* the countdown, used in the landing card and the highlight card */
@@ -580,7 +582,7 @@ $$('form[data-enquiry]').forEach((f) => {
   /* landing: next on stage */
   let tickUp = null;
   function nextUp() {
-    const el = $('#nextUp'); if (!el) return; const x = evs[0];
+    const el = $('#nextUp'); if (!el) return; const x = recent ? null : evs[0];
     clearInterval(tickUp);
     if (!x) { el.outerHTML = '<a class="next" id="nextUp" href="#season"><span class="next-date"><b>★</b><small>Soon</small></span><span class="next-i"><small>Next on stage</small><b>New dates are on their way</b><span>Subscribe and they reach your calendar first.</span></span></a>'; return; }
     el.outerHTML = '<a class="next" id="nextUp" href="/e/' + encodeURIComponent(x.event_code) + '"><span class="next-date"><b>' + fmt(x.start, { day: 'numeric' }) + '</b><small>' + fmt(x.start, { month: 'short' }) + '</small></span><span class="next-i"><small>Next on stage · ' + esc(x.type) + '</small><b>' + esc(x.title) + '</b><span>' + fmt(x.start, { weekday: 'long' }) + ', ' + time(x.start) + ' · ' + esc(where(x)) + '</span><span class="cd" id="cd"></span></span></a>';
@@ -595,15 +597,15 @@ $$('form[data-enquiry]').forEach((f) => {
     idx = (i + evs.length) % evs.length;
     const x = evs[idx];
     el.innerHTML = '<a class="feat-p' + (posterSrc(x) ? '' : ' nophoto') + '" href="/e/' + encodeURIComponent(x.event_code) + '" aria-label="' + esc(x.title) + '">' + img(x) + '<span class="feat-d"><b>' + fmt(x.start, { day: 'numeric' }) + '</b><small>' + fmt(x.start, { month: 'short' }) + '</small></span></a>'
-      + '<div class="feat-b"><span class="badge ' + modeCls(x.mode) + '">' + esc(x.type) + ' · ' + esc(x.mode) + '</span>'
+      + '<div class="feat-b"><span class="badge ' + modeCls(x.mode) + '">' + (recent ? 'Recently on stage · ' : '') + esc(x.type) + ' · ' + esc(x.mode) + '</span>'
       + '<h3>' + esc(x.title) + '</h3>'
       + '<p class="feat-when">' + fmt(x.start, { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' + time(x.start) + '<br>' + esc(x.mode === 'Online' ? 'Live online' : [x.venue_name, x.venue_address].filter(Boolean).join(', ')) + '</p>'
       + (x.why_attend ? '<p class="feat-why">' + esc(x.why_attend) + '</p>' : '')
       + '<p class="feat-cd" id="featCd"></p></div>'
-      + '<div class="feat-f"><div class="feat-acts"><a class="btn" href="/e/' + encodeURIComponent(x.event_code) + '">Details</a><a class="btn-o" href="' + gcal(x) + '" target="_blank" rel="noopener">Add to calendar</a><a class="feat-share" href="' + waShare(x.title + ' · ' + fmt(x.start, { day: 'numeric', month: 'short' }) + '\n' + location.origin + '/e/' + x.event_code) + '" target="_blank" rel="noopener">Share</a></div>'
+      + '<div class="feat-f"><div class="feat-acts"><a class="btn" href="/e/' + encodeURIComponent(x.event_code) + '">' + (recent ? 'See the event' : 'Details') + '</a>' + (recent ? '' : '<a class="btn-o" href="' + gcal(x) + '" target="_blank" rel="noopener">Add to calendar</a>') + '<a class="feat-share" href="' + waShare(x.title + ' · ' + fmt(x.start, { day: 'numeric', month: 'short' }) + '\n' + location.origin + '/e/' + x.event_code) + '" target="_blank" rel="noopener">Share</a></div>'
       + '<div class="feat-nav"><button type="button" class="cal-arr" data-step="-1" aria-label="Previous event">‹</button><span>' + (idx + 1) + ' of ' + evs.length + '</span><button type="button" class="cal-arr" data-step="1" aria-label="Next event">›</button></div></div>';
     el.classList.remove('in-l', 'in-r'); void el.offsetWidth; if (dir) el.classList.add(dir > 0 ? 'in-r' : 'in-l');
-    tick = countdown($('#featCd'), x, true);
+    if (recent) $('#featCd').textContent = 'New dates for the season are on their way.'; else tick = countdown($('#featCd'), x, true);
     month = monthOf(x);
     grid();
     const strip = $('#thumbs');
@@ -647,7 +649,7 @@ $$('form[data-enquiry]').forEach((f) => {
     t.innerHTML = evs.map((x, j) => '<button type="button" class="th" data-ev="' + j + '"><span class="th-p' + (posterSrc(x) ? '' : ' nophoto') + '">' + img(x) + '</span><span class="th-t"><small>' + fmt(x.start, { day: 'numeric', month: 'short' }) + ' · ' + time(x.start) + '</small><b>' + esc(x.title) + '</b></span></button>').join('');
   }
 
-  function render(list) { evs = prep(list); nextUp(); thumbs(); feature(Math.min(idx, Math.max(0, evs.length - 1))); if (!evs.length) { month = [now.getFullYear(), now.getMonth()]; grid(); } }
+  function render(list) { evs = upcoming(list); recent = !evs.length; if (recent) evs = recentPast(list); nextUp(); thumbs(); feature(Math.min(idx, Math.max(0, evs.length - 1))); if (!evs.length) { month = [now.getFullYear(), now.getMonth()]; grid(); } }
 
   box.addEventListener('click', (ev) => {
     const st = ev.target.closest('[data-step]'); if (st) return feature(idx + Number(st.dataset.step), Number(st.dataset.step));
