@@ -11,7 +11,6 @@ Videos and Instagram posts for the Gallery: edit `divyanjali-site/assets/media.j
 | `prod-thirumurugaatrupadai.jpg` | poster · Thirumurugaatrupadai | 1500×900 | / |
 | `prod-dasavatharam.jpg` | poster · Dasavatharam | 1500×900 | / |
 | `prod-andal-vaibhavam.jpg` | poster · Andal Vaibhavam | 1500×900 | / |
-| `home-natyaiq.jpg` | Natya IQ share card | 1080×1080 | / |
 | `book-essence.png` | mock-up · Essence and Essentials of Dance (PNG, transparent background) | 1200×1200 | /divyasena |
 | `book-duta-mahima.png` | mock-up · Duta Mahima (PNG, transparent background) | 1200×1200 | /divyasena |
 | `cd-nrithyaharam.png` | mock-up · Nrithyaharam (PNG, transparent background) | 1200×1200 | /divyasena |

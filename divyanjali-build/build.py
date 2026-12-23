@@ -409,18 +409,13 @@ def home():
 </div>
   <div class="marq" aria-label="Dancers of Divyanjali">{marquee_rows()}</div>
 </section>
-<section class="dark"><div class="wrap split">
-  <div class="stack"><h2>How well do you know Bharatanatyam?</h2><p class="muted">Natya IQ: a quick quiz, a tala calculator and a mudra and rasa match. Share your score card.</p><div class="row"><a class="btn" href="/natya-iq">Take the quiz</a></div></div>
-  {ph('home-natyaiq.jpg', 'Natya IQ share card', '1080×1080', 'sq')}
-</div></section>
 <section class="alt hl-sec"><div class="wrap">
   {head('Watch Dr. S. Divyasena', 'Highlights from the stage', '<a class="btn-o" href="/gallery#videos">All videos</a>')}
   <div class="hl">{''.join(f'<div class="hl-i{" big" if i == 0 else ""}">{yt("https://www.youtube.com/watch?v=" + vid, t)}<p><b>{e(t)}</b><span>{e(d)}</span></p></div>' for i, (vid, t, d) in enumerate(HIGHLIGHTS))}</div>
 </div></section>
 <section class="soc-sec"><div class="wrap">
-  {head('Follow Divyanjali', 'Instagram, Facebook and YouTube')}
-  <div class="soc-cards">{''.join(f'<a class="soc-c {ic}" href="{u}" target="_blank" rel="noopener">{icon(ic)}<span><small>{n}</small><b>{h}</b><em>{d}</em></span><i>Follow ›</i></a>' for (n, ic, u, h, _), d in zip(SOCIAL, ['Reels from class, rehearsals and the stage', 'News, events and photos from the school', '17 videos: performances, students and the 30-year story']))}</div>
-  <div class="ig-wall">{''.join(f'<a class="ig-t" href="{SOCIAL[0][2]}" target="_blank" rel="noopener" aria-label="More on Instagram"><img src="/assets/img/{f}" alt="{e(t)} on stage" loading="lazy" width="{w}" height="{h}">{icon("instagram-logo")}</a>' for key, t, f, w, h, n in [x for x in gallery_items() if x[5] == 0][:6])}</div>
+  {head('More from Divyanjali', 'Play the quiz, follow the school')}
+  <div class="soc-cards"><a class="soc-c niq-c" href="/natya-iq">{icon('monitor-play')}<span><small>Natya IQ</small><b>How well do you know Bharatanatyam?</b><em>A quick quiz, a tala calculator and a mudra match</em></span><i>Play ›</i></a>{''.join(f'<a class="soc-c {ic}" href="{u}" target="_blank" rel="noopener">{icon(ic)}<span><small>{n}</small><b>{h}</b><em>{d}</em></span><i>Follow ›</i></a>' for (n, ic, u, h, _), d in zip(SOCIAL, ['Reels from class, rehearsals and the stage', 'News, events and photos from the school', '17 videos: performances, students and the 30-year story']))}</div>
   <div class="ig-posts" id="igHome" hidden></div>
 </div></section>
 <section class="gurus-mini"><div class="wrap">

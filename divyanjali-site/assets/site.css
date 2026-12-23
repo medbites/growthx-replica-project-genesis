@@ -1390,3 +1390,25 @@ section[id],.fb-sec{scroll-margin-top:96px}
 .gm-i small{font-size:.78rem;color:var(--muted)}
 .gm-i i{font-style:normal;color:var(--deep);font-size:1.3rem}
 @media (hover:hover){.gm-i:hover{border-color:var(--saffron);transform:translateY(-2px);color:var(--ink)}}
+
+/* ===== Design review fixes (contrast, readable sizes, line length) ===== */
+/* 1. Header button: white text on the deep orange */
+.nav a.btn,.nav a.btn:hover{color:var(--on-deep)}
+/* 2. Production pages: the "Next" card is a plain card, not the maroon event card */
+.pr-nav .pr-n.next{display:flex;background:transparent;color:var(--ink);min-height:0;padding:14px 16px;border-radius:14px;align-items:stretch}
+.pr-nav .pr-n.next:hover{color:var(--ink);transform:none}
+.pr-nav .pr-n.next b{color:var(--ink)}
+/* 4. Comfortable line length for reading */
+main p{max-width:36em}
+main [style*="text-align:center"] p,main .center p,.cta p,.vh p{margin-inline:auto}
+/* 5. Nothing a visitor needs to read below 12.5px */
+.eyebrow,.vh-kicker,.stc small,figcaption span,.lin-k,.cv-tags span,.stat small,.bento-t small,th,.edu-c small,.pr-tags span,.tile .meta,.shelf-i small,.cv-role,.pr-n small,.next-date small,.next-i small,.hb-cover small,.sam span{font-size:12.5px}
+/* 6. Calendar: past days readable */
+.cal-d.past{color:#7A706A}
+/* 3. Compact "More from Divyanjali" row */
+.soc-c.niq-c{--c:var(--deep)}
+.vc figcaption span{font-size:12.5px}
+.eyebrow,.vh-kicker,.stc small,.vc figcaption span,.lin-k,.cv-tags span,.stat small,.bento-t small,.bento-i span,main th,.edu-c small,.pr-tags span,.tile span,.shelf-i small,.cv-role,.pr-n small,.next-date small,.next-i small,.hb-cover small,.sam span,.prod-chips small,.ct small,.soc-c small,.tala-beats span,.gm-i small,.cv-acts .btn,.cv-acts .btn-o,.bio-id .btn,.bio-id .btn-o,.bk-info-p .btn,.bk-info-p .btn-o,.mini-note{font-size:12.5px!important}
+.faq p,.lp-d,.prose p{max-width:36em}
+.faq p{max-width:36em!important}
+.soc-c.niq-c>.ic{background:var(--deep)}
