@@ -132,7 +132,7 @@ $$('a.stat').forEach((a) => {
 (function landingVideo() {
   const vh = $('.vh[data-vh]'); if (!vh) return;
   const id = vh.dataset.vh, start = Number(vh.dataset.start || 0), media = $('.vh-media', vh), poster = $('.vh-poster', vh);
-  poster.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg), url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)';
+  // The stage photo in the page is the poster; the YouTube player loads later (see below) so the page opens fast.
   const saveData = navigator.connection && navigator.connection.saveData;
   const btnPlay = $('[data-vh-play]', vh), btnMute = $('[data-vh-mute]', vh), hint = $('.vh-hint', vh);
   let player = null, userPaused = false, playing = false, wantSound = false;
@@ -185,7 +185,15 @@ $$('a.stat').forEach((a) => {
     if (on) { player.unMute(); player.setVolume(100); if (!playing) play(); } else player.mute();
   });
   if (reduceMotion || saveData) { setPaused(true); hint.textContent = 'Tap play to watch'; }
-  else load();
+  else {
+    // Lazy: start the background video on the visitor's first touch, scroll or key, or a few seconds after the page has loaded.
+    let started = false;
+    const go = () => { if (started) return; started = true; evs.forEach((e) => removeEventListener(e, go)); load(); };
+    const evs = ['pointerdown', 'touchstart', 'scroll', 'keydown', 'mousemove'];
+    evs.forEach((e) => addEventListener(e, go, { once: true, passive: true }));
+    const later = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(go), 6000);
+    document.readyState === 'complete' ? later() : addEventListener('load', later, { once: true });
+  }
   // Pause when scrolled away, carry on when back (unless the visitor paused it).
   if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => {
     if (!player || !player.playVideo || userPaused) return;

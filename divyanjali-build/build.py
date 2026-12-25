@@ -326,6 +326,18 @@ def arangetram_slides():
             f'<button type="button" class="ar-b" data-d="1" aria-label="Next slide">›</button></div></div></div></section>')
 
 
+FONT_CSS = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Montserrat:wght@400;500;600&amp;display=swap'
+def home_fast(html_):
+    """Home page only: fonts from this site (no wait for Google), and the hero photo fetched first."""
+    faces = open(os.path.join(SITE, 'assets', 'fonts', 'fonts.css'), encoding='utf-8').read().split('\n', 1)[1].strip()
+    google = (f'<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+              f'<link rel="stylesheet" href="{FONT_CSS}">')
+    assert google in html_
+    html_ = html_.replace(google, '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat.woff2" crossorigin>\n'
+                          '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cormorant-garamond.woff2" crossorigin>\n'
+                          f'<style>{faces}</style>', 1)
+    return html_.replace('<link rel="stylesheet" href="/assets/site.css">', '<link rel="preload" as="image" href="/assets/img/hero-1200.webp" imagesrcset="/assets/img/hero-720.webp 720w, /assets/img/hero-1200.webp 1200w" imagesizes="(max-width: 700px) 720px, 100vw" fetchpriority="high">\n<link rel="stylesheet" href="/assets/site.css">', 1)
+
 def home():
     feat = [p for p in PRODUCTIONS if p['slug'] in ('hanumath-margam', 'andal-vaibhavam', 'thirumurugaatrupadai', 'dasavatharam')]
     def bento(p, i):
@@ -354,10 +366,10 @@ def home():
         </div>
       </div>
     </article>''' for i, (n, t, ic, d, pts, tag) in enumerate(classes))
-    return page('/', 'Divyanjali · Bharatanatyam school in Chennai since 1994',
+    return home_fast(page('/', 'Divyanjali · Bharatanatyam school in Chennai since 1994',
         'Divyanjali, the Bharatanatyam school of Dr. S. Divyasena and Sri B.P. Haribabu in CIT Nagar, Chennai. See the season calendar of performances, workshops and arangetrams.', f'''
 <section class="vh" data-vh="7g505MXqnec" data-start="12" aria-label="Divyanjali on stage">
-  <div class="vh-media" aria-hidden="true"><div class="vh-poster"></div></div>
+  <div class="vh-media" aria-hidden="true"><div class="vh-poster"><img src="/assets/img/hero-1200.webp" srcset="/assets/img/hero-720.webp 720w, /assets/img/hero-1200.webp 1200w" sizes="(max-width: 700px) 720px, 100vw" alt="" width="1200" height="642" fetchpriority="high"></div></div>
   <div class="vh-shade" aria-hidden="true"></div>
   <div class="wrap vh-in">
     <p class="vh-kicker">Divyanjali · Bharatanatyam since 1994 · Chennai</p>
@@ -448,7 +460,7 @@ def home():
     ('Can we book a production for our festival?', 'Yes. Send the date, venue and audience through <a href="/book">Book and Enquire</a>, and we reply on WhatsApp within 24 hours.'),
 ], alt=True)}
 {cta('Begin your Bharatanatyam journey', 'Classes for children and adults in Chennai, and live online classes worldwide.', 'Ask about classes', '/learn#enquire', 'Hello Divyanjali, I would like to know about classes.')}
-''')
+'''))
 
 BOOKS = [
     dict(key='essence', file='book-essence.png', kind='Book · 2006', title='Essence and Essentials of Dance', short='Essence and Essentials', shape='book',
