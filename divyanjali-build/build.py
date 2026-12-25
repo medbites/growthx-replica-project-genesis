@@ -186,6 +186,7 @@ def page(path, title, desc, body, extra_head='', scripts=''):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
+<meta name="google-site-verification" content="WxWG4IjJWIlAtATeMZLjNHjd6yj-ZZoBRjbf9sNpqbw">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
