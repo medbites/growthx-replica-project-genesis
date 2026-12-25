@@ -18,14 +18,17 @@ export default async function handler(req) {
         image: e.poster_link ? origin + '/img/' + e.event_code + '?s=og&p=' + encodeURIComponent(posterKey(e.poster_link)) : '',
       }
     : { title: 'Divyanjali · Bharatanatyam school in Chennai since 1994', desc: 'Classes, productions, events and arangetrams by Dr. S. Divyasena and Sri B.P. Haribabu, CIT Nagar, Chennai.', link: origin + '/', image: '' };
-  const img = card.image || origin + '/assets/og-default.jpg';
+  const img = card.image || origin + (e ? '/assets/og-events.jpg' : '/assets/og-default.jpg');
   const extra =
     '<meta property="og:type" content="website"><meta property="og:url" content="' + esc(card.link) + '"><meta property="og:site_name" content="' + SITE_NAME + '">' +
     '<meta property="og:image" content="' + esc(img) + '"><meta property="og:image:secure_url" content="' + esc(img) + '"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="' + esc(card.title) + '">' +
     (card.image ? '' : '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">') +
     '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="' + esc(img) + '">';
   const title = esc(card.title), desc = esc(card.desc);
+  // Drop the page's own fixed image/url tags first: WhatsApp uses the first og:image it finds.
   const html = page
+    .replace(/<meta property="og:(?:image|url)(?::[a-z_]+)?" content="[^"]*">\n?/g, '')
+    .replace(/<meta name="twitter:(?:card|image)" content="[^"]*">\n?/g, '')
     .replace(/<title>[^<]*<\/title>/, '<title>' + title + '</title>')
     .replace(/(<meta name="description" content=")[^"]*/, '$1' + desc)
     .replace(/(<meta property="og:title" content=")[^"]*/, '$1' + title)
