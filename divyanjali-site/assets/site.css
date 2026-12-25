@@ -1427,3 +1427,21 @@ main [style*="text-align:center"] p,main .center p,.cta p,.vh p{margin-inline:au
 .vh-kicker,.vh-quote,.vh-lead,.vh-cta{animation:heroIn .6s ease-out both}
 .vh-title span,.vh-title em{animation:heroIn .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * .06s)}
 @media (prefers-reduced-motion:reduce){.vh-kicker,.vh-quote,.vh-lead,.vh-cta,.vh-title span,.vh-title em{animation:none}}
+/* Next on stage: the event poster sits behind the date, blurred, with the date on top */
+.next-date.has-p{background:#1E1412;color:#fff;isolation:isolate}
+.next-date .nd-p{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;object-position:50% 22%;filter:blur(1.5px) saturate(1.15);transform:scale(1.03);z-index:-2}
+.next-date.has-p::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(30,12,8,.15),rgba(30,12,8,.5));backdrop-filter:blur(1px)}
+.next-date.has-p b,.next-date.has-p small{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.next .next-date.has-p{width:104px;aspect-ratio:4/5;align-self:center;border-radius:8px}
+.next-date.has-p b{font-size:2.3rem}
+@media (max-width:560px){.next .next-date.has-p{width:84px}}
+/* Custom class icons: larger warm tile, line drawing with a soft saffron fill */
+.cc .ci{width:76px;height:76px;border-radius:22px;background:linear-gradient(145deg,#FFF3EA,#FFDCC4);color:var(--deep);box-shadow:inset 0 0 0 1px rgba(178,60,0,.12),0 6px 16px -8px rgba(178,60,0,.35);--ic-a:#FFC9A3}
+.cc .ci .ic.di{width:50px;height:50px}
+.cc:hover .cc-f .ci{background:linear-gradient(145deg,#FF7A1F,#D94E00);color:#fff;--ic-a:rgba(255,255,255,.28)}
+.cc .ci.sm{--ic-a:rgba(255,154,87,.28)}
+.cc .ci.sm .ic.di{width:28px;height:28px}
+.cc-flip:hover svg{transform:rotate(90deg)}
+.cc .ci svg.ic.di{width:58px;height:58px}
+.cc .ci.sm svg.ic.di{width:30px;height:30px}
+.cc-flip.back:hover svg{transform:translateX(-3px)}

@@ -593,7 +593,7 @@ $$('form[data-enquiry]').forEach((f) => {
     const el = $('#nextUp'); if (!el) return; const x = recent ? null : evs[0];
     clearInterval(tickUp);
     if (!x) { el.outerHTML = '<a class="next" id="nextUp" href="#season"><span class="next-date"><b>★</b><small>Soon</small></span><span class="next-i"><small>Next on stage</small><b>New dates are on their way</b><span>Subscribe and they reach your calendar first.</span></span></a>'; return; }
-    el.outerHTML = '<a class="next" id="nextUp" href="/e/' + encodeURIComponent(x.event_code) + '"><span class="next-date"><b>' + fmt(x.start, { day: 'numeric' }) + '</b><small>' + fmt(x.start, { month: 'short' }) + '</small></span><span class="next-i"><small>Next on stage · ' + esc(x.type) + '</small><b>' + esc(x.title) + '</b><span>' + fmt(x.start, { weekday: 'long' }) + ', ' + time(x.start) + ' · ' + esc(where(x)) + '</span><span class="cd" id="cd"></span></span></a>';
+    el.outerHTML = '<a class="next" id="nextUp" href="/e/' + encodeURIComponent(x.event_code) + '"><span class="next-date' + (posterSrc(x) ? ' has-p' : '') + '">' + (posterSrc(x) ? '<img class="nd-p" src="' + esc(posterSrc(x)) + '" alt="" onerror="this.parentNode.classList.remove(\'has-p\');this.remove()">' : '') + '<b>' + fmt(x.start, { day: 'numeric' }) + '</b><small>' + fmt(x.start, { month: 'short' }) + '</small></span><span class="next-i"><small>Next on stage · ' + esc(x.type) + '</small><b>' + esc(x.title) + '</b><span>' + fmt(x.start, { weekday: 'long' }) + ', ' + time(x.start) + ' · ' + esc(where(x)) + '</span><span class="cd" id="cd"></span></span></a>';
     tickUp = countdown($('#cd'), x, false);
   }
 
