@@ -1544,7 +1544,7 @@ if __name__ == '__main__':
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + ''.join(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in INDEXED) + '</urlset>\n')
     open(os.path.join(SITE, 'robots.txt'), 'w', encoding='utf-8').write(
-        f'User-agent: *\nAllow: /\nDisallow: /thank-you\n\nSitemap: {SITE_URL}/sitemap.xml\n')
+        f'User-agent: *\nAllow: /\nDisallow: /thank-you\nDisallow: /report\nDisallow: /api/\n\nSitemap: {SITE_URL}/sitemap.xml\n')
     seen, rows = set(), []
     for pg, f, label, size in SLOTS:
         if f in seen: continue

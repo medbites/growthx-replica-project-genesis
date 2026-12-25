@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Visitor report · Divyanjali</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;family=Montserrat:wght@400;500;600&amp;display=swap">
+<style>
+:root{--deep:#B23C00;--deep-h:#8F3000;--ink:#3D3532;--muted:#6B625D;--line:#EAE4DA;--cream:#FAF6EF;--tint:#FFF3EA;--up:#346538;--down:#A1301E}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--cream)}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0;color:#2A211E}
+h1{font-size:30px}h2{font-size:21px;margin-bottom:10px}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-bottom:16px}
+header .brand{display:flex;align-items:center;gap:10px}
+header img{width:40px;height:39px}
+.sub{color:var(--muted);font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:16px}
+@media(min-width:900px){.bar{position:sticky;top:0;z-index:2}}
+@media(max-width:600px){.bar .rg{display:flex;gap:8px;overflow-x:auto;width:100%;padding-bottom:2px;scrollbar-width:none}.bar .rg button{flex:none}.bar .dl{display:flex;gap:8px;width:100%;flex-wrap:wrap}}
+.bar button,.bar select,.bar input{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer}
+.bar button.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.bar input[type=date]{border-radius:10px;padding:6px 10px}
+.bar .sp{flex:1}
+.btn{background:var(--deep)!important;border-color:var(--deep)!important;color:#fff!important;font-weight:600}
+.btn:hover{background:var(--deep-h)!important}
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:16px}
+.k{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.k small{display:block;color:var(--muted);font-size:12.5px;font-weight:500}
+.k b{display:block;font-size:28px;font-weight:600;line-height:1.2;margin-top:2px}
+.k i{font-style:normal;font-size:12.5px;font-weight:600}
+.k i.up{color:var(--up)}.k i.down{color:var(--down)}.k i.flat{color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--muted);font-weight:500;font-size:12.5px;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{padding:7px 4px;border-bottom:1px solid #F3EEE6;vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table{table-layout:fixed}th.n,td.n{width:64px}td .lbl{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meter{height:6px;background:var(--tint);border-radius:3px;margin-top:4px}
+.meter span{display:block;height:100%;background:var(--deep);border-radius:3px}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
+.legend span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.empty{color:var(--muted);font-size:13px;padding:8px 0}
+.note{background:var(--tint);border:1px solid #F5D9C4;border-radius:12px;padding:12px 14px;font-size:13.5px;margin-bottom:16px}
+.login{max-width:380px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.login input{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;margin:12px 0}
+.login button{width:100%;font:inherit;font-weight:600;padding:12px;border:0;border-radius:999px;background:var(--deep);color:#fff;cursor:pointer}
+.err{color:var(--down);font-size:13px;min-height:1.2em}
+.load{opacity:.45;pointer-events:none;transition:opacity .2s}
+[hidden]{display:none!important}
+@media print{
+  body{background:#fff;font-size:12px}
+  .bar,.noprint{display:none!important}
+  .card,.k{break-inside:avoid;border-color:#ddd}
+  .wrap{padding:0;max-width:none}
+  .two{grid-template-columns:1fr 1fr}
+  .kpis{grid-template-columns:repeat(5,1fr)}
+}
+</style>
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <h1>Visitor report</h1>
+  <p class="sub">Private page for the Divyanjali team.</p>
+  <form id="lf"><input id="pw" type="password" autocomplete="current-password" placeholder="Report password" aria-label="Report password" required><button>Open report</button></form>
+  <p class="err" id="lerr"></p>
+</div>
+
+<div id="app" class="wrap" hidden>
+  <header>
+    <div class="brand"><img src="/assets/logo-mark.webp" alt=""><div><h1>Visitor report</h1><div class="sub" id="range">divyanjali.in</div></div></div>
+    <div class="sub noprint" id="gen"></div>
+  </header>
+
+  <div class="bar" role="toolbar" aria-label="Date range and downloads">
+    <span class="rg"><button data-r="7">7 days</button><button data-r="30">30 days</button><button data-r="90">90 days</button>
+    <button data-r="month">This month</button><button data-r="lastmonth">Last month</button>
+    <button data-r="year">This year</button><button data-r="365">12 months</button><button data-r="all">All time</button></span>
+    <span class="rg"><input type="date" id="df" aria-label="From"><input type="date" id="dt" aria-label="To"><button id="go">Apply</button></span>
+    <span class="sp"></span>
+    <span class="dl"><button class="btn" id="csv">Download Excel (CSV)</button><button class="btn" id="pdf">Download PDF</button>
+    <button id="out" title="Sign out">Sign out</button></span>
+  </div>
+
+  <div id="msg"></div>
+  <div id="body">
+    <div class="grid kpis" id="kpis"></div>
+    <div class="card chart"><h2>Visitors over time</h2><div class="legend"><span style="--c:#B23C00">Visitors</span><span style="--c:#E7B48F">Page views</span><span style="--c:#346538">Enquiries</span></div><div id="chart"></div></div>
+    <div class="grid two">
+      <div class="card"><h2>Top pages</h2><div id="t-pages"></div></div>
+      <div class="card"><h2>Where visitors came from</h2><div id="t-sources"></div></div>
+      <div class="card"><h2>Enquiries by page</h2><div id="t-enq"></div></div>
+      <div class="card"><h2>Cities</h2><div id="t-cities"></div></div>
+      <div class="card"><h2>Countries</h2><div id="t-countries"></div></div>
+      <div class="card"><h2>Devices and browsers</h2><div id="t-devices"></div><div id="t-browsers" style="margin-top:14px"></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var K = 'dvReportKey', $ = function (id) { return document.getElementById(id); }, data = null, cur = { r: '30' };
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+  var ymd = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var fmt = function (n) { return Number(n).toLocaleString('en-IN'); };
+  var nice = function (s) { var d = new Date(s + 'T00:00:00'); return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); };
+
+  function rangeFor(r) {
+    var t = new Date(), f = new Date(t);
+    if (r === 'month') f = new Date(t.getFullYear(), t.getMonth(), 1);
+    else if (r === 'lastmonth') { f = new Date(t.getFullYear(), t.getMonth() - 1, 1); t = new Date(t.getFullYear(), t.getMonth(), 0); }
+    else if (r === 'year') f = new Date(t.getFullYear(), 0, 1);
+    else if (r === 'all') f = new Date(2026, 11, 25);
+    else f.setDate(t.getDate() - (Number(r) - 1));
+    return { from: ymd(f), to: ymd(t) };
+  }
+
+  function show(which) { $('login').hidden = which !== 'login'; $('app').hidden = which !== 'app'; }
+
+  function load(from, to) {
+    var key = localStorage.getItem(K); if (!key) return show('login');
+    show('app'); $('body').classList.add('load'); $('msg').innerHTML = '';
+    $('df').value = from; $('dt').value = to;
+    fetch('/api/report?from=' + from + '&to=' + to, { headers: { 'x-report-key': key } })
+      .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+      .then(function (x) {
+        $('body').classList.remove('load');
+        if (x.s === 401) { localStorage.removeItem(K); $('lerr').textContent = 'That password did not work.'; return show('login'); }
+        if (x.j.error === 'setup') { $('msg').innerHTML = '<div class="note"><b>Almost ready.</b> Add ' + x.j.missing.map(esc).join(' and ') + ' in Vercel (Project → Settings → Environment Variables), then redeploy.</div>'; return; }
+        if (x.j.error) { $('msg').innerHTML = '<div class="note">Could not load the report right now (' + esc(x.j.detail || x.j.error) + '). Try again in a minute.</div>'; return; }
+        data = x.j; render();
+      })
+      .catch(function () { $('body').classList.remove('load'); $('msg').innerHTML = '<div class="note">No connection. Check the internet and try again.</div>'; });
+  }
+
+  function change(a, b) {
+    if (!b) return a ? '<i class="up">New</i>' : '<i class="flat">–</i>';
+    var p = Math.round((a - b) / b * 100);
+    return '<i class="' + (p > 0 ? 'up' : p < 0 ? 'down' : 'flat') + '">' + (p > 0 ? '▲ ' : p < 0 ? '▼ ' : '') + Math.abs(p) + '% vs previous</i>';
+  }
+
+  function table(rows, head, label) {
+    if (!rows.length) return '<p class="empty">No data in this period yet.</p>';
+    var max = Math.max.apply(null, rows.map(function (r) { return r.v; })) || 1;
+    return '<table><thead><tr><th>' + head + '</th><th class="n">Visitors</th><th class="n">Views</th></tr></thead><tbody>' + rows.map(function (r) {
+      var l = label ? label(r.k) : r.k;
+      return '<tr><td><span class="lbl" title="' + esc(l) + '">' + esc(l) + '</span><div class="meter"><span style="width:' + Math.max(2, r.v / max * 100) + '%"></span></div></td><td class="n">' + fmt(r.v) + '</td><td class="n">' + fmt(r.c) + '</td></tr>';
+    }).join('') + '</tbody></table>';
+  }
+
+  var srcName = function (k) { return k === '$direct' ? 'Direct / WhatsApp / typed' : k.replace(/^l\.|^lm\./, ''); };
+  var evName = { whatsapp_click: 'WhatsApp tap', call_click: 'Call tap', book_click: 'Book & enquire tap', form_submit: 'Form sent' };
+
+  function chart(s) {
+    if (!s.length) return '<p class="empty">No visits in this period yet.</p>';
+    var W = 1000, H = 260, L = 44, B = 28, T = 10, R = 10, w = W - L - R, h = H - T - B;
+    var max = Math.max(1, Math.max.apply(null, s.map(function (x) { return Math.max(x.p, x.v); })));
+    var step = Math.pow(10, Math.floor(Math.log10(max))), top = Math.ceil(max / step) * step;
+    var X = function (i) { return L + (s.length === 1 ? w / 2 : i * w / (s.length - 1)); }, Y = function (v) { return T + h - v / top * h; };
+    var line = function (k) { return s.map(function (x, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(x[k]).toFixed(1); }).join(''); };
+    var g = '';
+    for (var i = 0; i <= 4; i++) { var v = top * i / 4, y = Y(v); g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="#EFE9E0"/><text x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="12" fill="#6B625D">' + fmt(Math.round(v)) + '</text>'; }
+    var every = Math.ceil(s.length / 8), lab = '';
+    s.forEach(function (x, i) { if (i % every === 0 && (s.length - 1 - i >= every / 2 || i === s.length - 1) || i === s.length - 1) { var d = new Date(x.d + 'T00:00:00'); lab += '<text x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="' + (i === 0 ? 'start' : i === s.length - 1 ? 'end' : 'middle') + '" font-size="12" fill="#6B625D">' + d.toLocaleDateString('en-IN', data.bucket === 'month' ? { month: 'short', year: '2-digit' } : { day: 'numeric', month: 'short' }) + '</text>'; } });
+    var dots = s.length <= 40 ? s.map(function (x, i) { return '<circle cx="' + X(i) + '" cy="' + Y(x.v) + '" r="3.5" fill="#B23C00"><title>' + nice(x.d) + ': ' + x.v + ' visitors, ' + x.p + ' views, ' + x.e + ' enquiries</title></circle>'; }).join('') : '';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Visitors per ' + data.bucket + '">' + g + lab +
+      '<path d="' + line('p') + '" fill="none" stroke="#E7B48F" stroke-width="2"/>' +
+      '<path d="' + line('e') + '" fill="none" stroke="#346538" stroke-width="2" stroke-dasharray="4 4"/>' +
+      '<path d="' + line('v') + '" fill="none" stroke="#B23C00" stroke-width="2.5"/>' + dots + '</svg>';
+  }
+
+  function render() {
+    var k = data.kpi, p = data.prev;
+    $('range').textContent = 'divyanjali.in · ' + nice(data.from) + ' to ' + nice(data.to);
+    $('gen').textContent = 'Updated ' + new Date(data.generated).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+    var cards = [['Visitors', 'visitors'], ['Page views', 'pageviews'], ['Visits (sessions)', 'sessions'], ['WhatsApp taps', 'whatsapp'], ['Call taps', 'calls'], ['Book & enquire taps', 'book'], ['Forms sent', 'forms'], ['Video plays', 'videos'], ['Class finder uses', 'finder'], ['Social media taps', 'social']];
+    $('kpis').innerHTML = cards.map(function (c) { return '<div class="k"><small>' + c[0] + '</small><b>' + fmt(k[c[1]]) + '</b>' + change(k[c[1]], p[c[1]]) + '</div>'; }).join('');
+    $('chart').innerHTML = chart(data.series);
+    $('t-pages').innerHTML = table(data.pages, 'Page', function (x) { return x === '/' ? 'Home' : x; });
+    $('t-sources').innerHTML = table(data.sources, 'Source', srcName);
+    $('t-cities').innerHTML = table(data.cities, 'City');
+    $('t-countries').innerHTML = table(data.countries, 'Country');
+    $('t-devices').innerHTML = table(data.devices, 'Device', function (x) { return x === 'Mobile' ? 'Phone' : x; });
+    $('t-browsers').innerHTML = table(data.browsers, 'Browser');
+    $('t-enq').innerHTML = data.enquiries.length ? '<table><thead><tr><th>Action</th><th>Page</th><th class="n">Count</th></tr></thead><tbody>' + data.enquiries.map(function (e) { return '<tr><td>' + esc(evName[e.e] || e.e) + '</td><td><span class="lbl">' + esc(e.p === '/' ? 'Home' : e.p || '–') + '</span></td><td class="n">' + fmt(e.c) + '</td></tr>'; }).join('') + '</tbody></table>' : '<p class="empty">No enquiry taps in this period yet.</p>';
+  }
+
+  function csv() {
+    if (!data) return;
+    var q = function (v) { v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    var out = [['Divyanjali visitor report'], ['Period', data.from, data.to], ['Previous period', data.prevFrom, data.prevTo], []];
+    out.push(['Summary', 'This period', 'Previous period']);
+    Object.keys(data.kpi).forEach(function (n) { out.push([n, data.kpi[n], data.prev[n]]); });
+    out.push([], ['By ' + data.bucket, 'Visitors', 'Page views', 'Enquiries']);
+    data.series.forEach(function (x) { out.push([x.d, x.v, x.p, x.e]); });
+    [['Top pages', 'pages'], ['Sources', 'sources'], ['Cities', 'cities'], ['Countries', 'countries'], ['Devices', 'devices'], ['Browsers', 'browsers']].forEach(function (t) {
+      out.push([], [t[0], 'Visitors', 'Views']); data[t[1]].forEach(function (r) { out.push([r.k, r.v, r.c]); });
+    });
+    out.push([], ['Enquiries', 'Page', 'Count']); data.enquiries.forEach(function (e) { out.push([evName[e.e] || e.e, e.p, e.c]); });
+    var blob = new Blob(['\ufeff' + out.map(function (r) { return r.map(q).join(','); }).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'divyanjali-report-' + data.from + '-to-' + data.to + '.csv'; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+
+  function pick(r) {
+    cur.r = r; document.querySelectorAll('[data-r]').forEach(function (b) { b.classList.toggle('on', b.dataset.r === r); });
+    var x = rangeFor(r); load(x.from, x.to);
+  }
+
+  document.querySelectorAll('[data-r]').forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.r); }); });
+  $('go').addEventListener('click', function () { if ($('df').value && $('dt').value) { document.querySelectorAll('[data-r]').forEach(function (b) { b.classList.remove('on'); }); load($('df').value, $('dt').value); } });
+  $('csv').addEventListener('click', csv);
+  $('pdf').addEventListener('click', function () { var t = document.title; if (data) document.title = 'divyanjali-report-' + data.from + '-to-' + data.to; window.print(); document.title = t; });
+  $('out').addEventListener('click', function () { localStorage.removeItem(K); show('login'); });
+  $('lf').addEventListener('submit', function (e) { e.preventDefault(); localStorage.setItem(K, $('pw').value); $('lerr').textContent = ''; pick(cur.r); });
+  localStorage.getItem(K) ? pick('30') : show('login');
+})();
+</script>
+</body>
+</html>
