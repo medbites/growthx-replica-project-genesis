@@ -521,7 +521,7 @@ $$('form[data-enquiry]').forEach((f) => {
   if (qs.get('msg') && f.elements['message'] && !f.elements['message'].value) f.elements['message'].value = qs.get('msg');
   $$('[data-settype]').forEach((b) => b.addEventListener('click', () => {
     f.elements['enquiry_type'].value = b.dataset.settype;
-    $$('[data-settype]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    $$('[data-settype]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
     f.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
   f.addEventListener('submit', async (ev) => {
@@ -847,7 +847,7 @@ $$('form[data-enquiry]').forEach((f) => {
       const on = g.dataset.for.split('|').includes(type);
       g.hidden = !on; $$('input, select, textarea', g).forEach((el) => { el.disabled = !on; });
     });
-    $$('[data-settype]').forEach((b) => { const on = b.dataset.settype === type; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-checked', String(on)); });
+    $$('[data-settype]').forEach((b) => { const on = b.dataset.settype === type; b.setAttribute('aria-checked', String(on)); });
   }
   $$('[data-settype]').forEach((b) => b.addEventListener('click', () => apply(b.dataset.settype)));
   apply(f.elements['enquiry_type'].value);

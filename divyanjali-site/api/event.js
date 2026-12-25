@@ -25,6 +25,26 @@ export default async function handler(req) {
     (card.image ? '' : '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">') +
     '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="' + esc(img) + '">';
   const title = esc(card.title), desc = esc(card.desc);
+  // Event details Google can read (rich results in Search), only on a real event link.
+  let ld = '';
+  if (e) {
+    const start = e.date + 'T' + (e.start_time || '00:00') + ':00+05:30';
+    const online = e.mode === 'Online', hybrid = e.mode === 'Hybrid';
+    const place = { '@type': 'Place', name: e.venue_name || 'Chennai', address: { '@type': 'PostalAddress', streetAddress: e.venue_address || '', addressCountry: 'IN' } };
+    const virt = { '@type': 'VirtualLocation', url: card.link };
+    const data = {
+      '@context': 'https://schema.org', '@type': 'Event', name: e.title, startDate: start,
+      description: e.why_attend || e.about || card.desc, url: card.link,
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/' + (online ? 'OnlineEventAttendanceMode' : hybrid ? 'MixedEventAttendanceMode' : 'OfflineEventAttendanceMode'),
+      location: online ? virt : hybrid ? [place, virt] : place,
+      image: [img],
+      organizer: { '@type': 'DanceSchool', name: 'Divyanjali', url: origin + '/' },
+    };
+    if (e.lead_artist) data.performer = { '@type': 'Person', name: e.lead_artist };
+    if (/free/i.test(e.entry || '')) data.isAccessibleForFree = true;
+    ld = '<script type="application/ld+json">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script>';
+  }
   // Drop the page's own fixed image/url tags first: WhatsApp uses the first og:image it finds.
   const html = page
     .replace(/<meta property="og:(?:image|url)(?::[a-z_]+)?" content="[^"]*">\n?/g, '')
@@ -33,6 +53,7 @@ export default async function handler(req) {
     .replace(/(<meta name="description" content=")[^"]*/, '$1' + desc)
     .replace(/(<meta property="og:title" content=")[^"]*/, '$1' + title)
     .replace(/(<meta property="og:description" content=")[^"]*/, '$1' + desc)
-    .replace('</head>', extra + '</head>');
+    .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + esc(card.link) + '">')
+    .replace('</head>', extra + ld + '</head>');
   return new Response(html, { headers });
 }

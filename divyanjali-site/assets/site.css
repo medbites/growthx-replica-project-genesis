@@ -1,7 +1,7 @@
 /* Layout: one calm column, cream bands between sections, saffron used only as a thin marker and for actions */
 :root{
   --bg:#FFFFFF; --cream:#FAF6EF; --tint:#FFF3EA; --ink:#3D3532; --muted:#6B625D; --line:#EAE4DA;
-  --saffron:#FF6600; --deep:#B23C00; --deep-h:#8F3000; --gold:#9A6B1F; --maroon:#6E1E1E; --on-deep:#FFFFFF;
+  --saffron:#FF6600; --deep:#B23C00; --deep-h:#8F3000; --gold:#7F5A17; --maroon:#6E1E1E; --on-deep:#FFFFFF;
   --ip-bg:#EDF3EC; --ip-fg:#346538; --ol-bg:#E1F3FE; --ol-fg:#1F6C9F; --hy-bg:#FBF3DB; --hy-fg:#7A5200;
   --serif:'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
   --sans:'Montserrat', 'Segoe UI', system-ui, sans-serif;
@@ -792,7 +792,7 @@ a.next:hover{color:#F6EDE6;transform:translateY(-2px)}
 .fb-text{margin-top:14px;background:#FFFDF6;color:var(--ink);border-radius:10px;padding:18px 20px;max-height:46vh;overflow:auto;font-size:.92rem;line-height:1.65;white-space:pre-line}
 .fb-text h3{font-size:1rem;font-family:var(--sans);margin:0 0 6px;color:var(--deep)}
 .fb-chap{margin-top:16px}
-.fb-chap .chip small{opacity:.6;font-weight:500}
+.fb-chap .chip small{opacity:.85;font-weight:500}
 .fb-thumbs{display:grid;grid-auto-flow:column;grid-auto-columns:64px;gap:8px;overflow-x:auto;padding:14px 2px 6px;scrollbar-width:thin}
 .fb-thumbs button{position:relative;padding:0;border:2px solid transparent;border-radius:4px;background:none;cursor:pointer;transition:transform .2s,border-color .2s}
 .fb-thumbs button:hover{transform:translateY(-3px)}
@@ -1063,7 +1063,7 @@ a.next:hover{color:#F6EDE6;transform:translateY(-2px)}
 .yr-rail button:active{transform:scale(.97)}
 .yr-rail button[aria-selected="true"]{background:var(--deep);border-color:var(--deep);color:var(--on-deep)}
 .yr-p{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:clamp(20px,4vw,34px);border-radius:18px;background:var(--bg);border:1px solid var(--line);min-height:170px;animation:yrIn .45s cubic-bezier(.2,.8,.2,1)}
-.yr-y{font-family:var(--serif);font-size:clamp(3.2rem,10vw,5.5rem);line-height:.9;color:var(--saffron);opacity:.9}
+.yr-y{font-family:var(--serif);font-size:clamp(3.2rem,10vw,5.5rem);line-height:.9;color:#D45200}
 .yr-p h3{font-size:1.6rem;margin-bottom:6px}
 .yr-p p{max-width:60ch}
 @media (min-width:760px){.yr-p{grid-template-columns:220px minmax(0,1fr);align-items:center;gap:28px}}
@@ -1453,3 +1453,7 @@ main [style*="text-align:center"] p,main .center p,.cta p,.vh p{margin-inline:au
 .cc,.cc-in{min-height:470px}
 @media (max-width:560px){.cc,.cc-in{min-height:440px}}
 .cc-ill.sm{height:54px;margin:0;flex:none}
+
+/* Slideshow dots: same look, 24px tap area (WCAG 2.2 target size) */
+.ar-dots{gap:2px}
+.ar-dots button{background-clip:content-box;box-sizing:content-box;padding:7.5px}

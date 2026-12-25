@@ -194,6 +194,28 @@ def short_desc(d, limit=158):
     return cut[:cut.rfind(' ')].rstrip(' ,;:·') + '…'
 
 
+_FACES = None
+def self_fonts():
+    """Fonts served from this site on every page (no request to Google)."""
+    global _FACES
+    if _FACES is None:
+        _FACES = open(os.path.join(SITE, 'assets', 'fonts', 'fonts.css'), encoding='utf-8').read().split('\n', 1)[1].strip()
+    return ('<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat.woff2" crossorigin>\n'
+            '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cormorant-garamond.woff2" crossorigin>\n'
+            f'<style>{_FACES}</style>')
+
+SCHOOL_LD = json.dumps({
+    '@context': 'https://schema.org', '@type': 'DanceSchool', '@id': SITE_URL + '/#school',
+    'name': 'Divyanjali', 'url': SITE_URL + '/', 'logo': SITE_URL + '/assets/logo-mark.webp', 'image': SHARE_IMAGE if SHARE_IMAGE.startswith('http') else SITE_URL + SHARE_IMAGE,
+    'description': 'Bharatanatyam school of Natyacharya Dr. S. Divyasena and Sri B.P. Haribabu in CIT Nagar, Chennai, since 1994. Classes for children, teens and adults, and live online classes.',
+    'foundingDate': '1994', 'telephone': '+91-93810-12006',
+    'address': {'@type': 'PostalAddress', 'addressLocality': 'CIT Nagar, Chennai', 'addressRegion': 'Tamil Nadu', 'addressCountry': 'IN'},
+    'founder': [{'@type': 'Person', 'name': 'Dr. S. Divyasena', 'url': SITE_URL + '/divyasena'}, {'@type': 'Person', 'name': 'B.P. Haribabu', 'url': SITE_URL + '/haribabu'}],
+    'sameAs': ['https://www.instagram.com/divyanjalidance/', 'https://www.youtube.com/channel/UCLPvhdH5qXt0R4IyDt1eSHg', 'https://www.facebook.com/divyanjali.dance/'],
+}, ensure_ascii=False)
+def school_ld(path):
+    return '' if path in NOINDEX else f'<script type="application/ld+json">{SCHOOL_LD}</script>\n'
+
 def page(path, title, desc, body, extra_head='', scripts=''):
     title, desc = short_title(title), short_desc(desc)
     url = SITE_URL + ('/' if path in ('', '/') else path)
@@ -225,11 +247,9 @@ def page(path, title, desc, body, extra_head='', scripts=''):
 <meta name="google-site-verification" content="WxWG4IjJWIlAtATeMZLjNHjd6yj-ZZoBRjbf9sNpqbw">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Montserrat:wght@400;500;600&amp;display=swap">
+{self_fonts()}
 <link rel="stylesheet" href="/assets/site.css">
-{extra_head}</head>
+{extra_head}{school_ld(path)}</head>
 <body>
 {header(path)}
 <div class="season"><a href="/events" style="color:inherit">Dance Season 2026–27 · November to January · see the calendar</a></div>
@@ -359,16 +379,8 @@ def arangetram_slides():
             f'<button type="button" class="ar-b" data-d="1" aria-label="Next slide">›</button></div></div></div></section>')
 
 
-FONT_CSS = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Montserrat:wght@400;500;600&amp;display=swap'
 def home_fast(html_):
-    """Home page only: fonts from this site (no wait for Google), and the hero photo fetched first."""
-    faces = open(os.path.join(SITE, 'assets', 'fonts', 'fonts.css'), encoding='utf-8').read().split('\n', 1)[1].strip()
-    google = (f'<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-              f'<link rel="stylesheet" href="{FONT_CSS}">')
-    assert google in html_
-    html_ = html_.replace(google, '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat.woff2" crossorigin>\n'
-                          '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cormorant-garamond.woff2" crossorigin>\n'
-                          f'<style>{faces}</style>', 1)
+    """Home page only: the hero photo is fetched first."""
     return html_.replace('<link rel="stylesheet" href="/assets/site.css">', '<link rel="preload" as="image" href="/assets/img/hero-1200.webp" imagesrcset="/assets/img/hero-720.webp 720w, /assets/img/hero-1200.webp 1200w" imagesizes="(max-width: 700px) 720px, 100vw" fetchpriority="high">\n<link rel="stylesheet" href="/assets/site.css">', 1)
 
 def home():
@@ -1351,7 +1363,7 @@ def book():
   <p class="eyebrow">Book and Enquire</p>
   <h1>How can we help?</h1>
   <p class="lead">Pick one. The form below asks only what we need for it, and we reply on WhatsApp within 24 hours.</p>
-  <div class="enq-types" role="radiogroup" aria-label="What is this about?">{''.join(f'<button type="button" role="radio" class="et" data-settype="{e(v)}" aria-pressed="{str(i == 0).lower()}" aria-checked="{str(i == 0).lower()}">{icon(ic)}<b>{e(t)}</b><small>{e(s)}</small></button>' for i, (v, ic, t, s) in enumerate(ENQ_TYPES))}</div>
+  <div class="enq-types" role="radiogroup" aria-label="What is this about?">{''.join(f'<button type="button" role="radio" class="et" data-settype="{e(v)}" aria-checked="{str(i == 0).lower()}">{icon(ic)}<b>{e(t)}</b><small>{e(s)}</small></button>' for i, (v, ic, t, s) in enumerate(ENQ_TYPES))}</div>
 </div></section>
 
 <section class="alt" id="form"><div class="wrap enq-wrap">
@@ -1522,7 +1534,7 @@ def natya_iq():
         parts.append(m.group(0).split('{', 1)[0] + '{' + (inner if m.group(1) == 'keyframes' else scope(inner)) + '}')
         i = m.end()
     parts.append(scope(css[i:]))
-    brand = '.niq{--bg:#FAF6EF;--surface:#FFFFFF;--ink:#3D3532;--muted:#6B625D;--accent:#B23C00;--accent-ink:#FFFFFF;--gold:#9A6B1F;--line:#EAE4DA;--good:#346538;--bad:#9F2F2D;--tint:#FFF3EA;--display:"Cormorant Garamond",Georgia,serif;--body:"Montserrat","Segoe UI",system-ui,sans-serif;--mono:ui-monospace,Menlo,monospace}\n.niq section{padding-block:0}.niq-note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}'
+    brand = '.niq{--bg:#FAF6EF;--surface:#FFFFFF;--ink:#3D3532;--muted:#6B625D;--accent:#B23C00;--accent-ink:#FFFFFF;--gold:#7F5A17;--line:#EAE4DA;--good:#346538;--bad:#9F2F2D;--tint:#FFF3EA;--display:"Cormorant Garamond",Georgia,serif;--body:"Montserrat","Segoe UI",system-ui,sans-serif;--mono:ui-monospace,Menlo,monospace}\n.niq section{padding-block:0}.niq-note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}'
     style = '<style>' + '\n'.join(p for p in parts if p.strip()) + '\n' + brand + '</style>'
     return page('/natya-iq', 'Natya IQ · Bharatanatyam quiz, tala calculator, mudra match', 'Test what you know about Bharatanatyam, count a tala, and match mudras and rasas. Share your score card.',
         f'{crumbs(("Natya IQ", None))}<div class="niq">{body}</div>' + cta('Learn the real thing', 'Join a class in Chennai or online.', 'See classes', '/learn'),
