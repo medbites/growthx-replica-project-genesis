@@ -1412,3 +1412,10 @@ main [style*="text-align:center"] p,main .center p,.cta p,.vh p{margin-inline:au
 .faq p,.lp-d,.prose p{max-width:36em}
 .faq p{max-width:36em!important}
 .soc-c.niq-c>.ic{background:var(--deep)}
+/* HTML sitemap */
+.smap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px 32px;margin-top:24px}
+.smap-g h2{font-size:22px;margin:0 0 8px}
+.smap-g ul{list-style:none;margin:0;padding:0}
+.smap-g li{border-bottom:1px solid var(--line)}
+.smap-g a{display:block;padding:10px 0;color:var(--ink);text-decoration:none;min-height:44px}
+.smap-g a:hover{color:var(--deep)}

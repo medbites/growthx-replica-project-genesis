@@ -128,7 +128,7 @@ FOOTER = '''<footer>
     <div class="stack" style="gap:4px"><p class="muted">More</p><a href="/media">Media Room</a><a href="/store">Store</a><a href="/book">Book and Enquire</a><a href="/privacy">Privacy</a></div>
     <div class="stack" style="gap:4px"><p class="muted">Follow</p>''' + ''.join(f'<a class="f-soc" id="{i}" href="{u}" target="_blank" rel="noopener">{icon(ic)}<span>{n}</span></a>' for n, ic, u, h, i in SOCIAL) + '''</div>
   </div>
-  <div class="wrap fine">© Divyanjali Dance School and Trust, Chennai · <a href="/privacy">Privacy</a></div>
+  <div class="wrap fine">© Divyanjali Dance School and Trust, Chennai · <a href="/privacy">Privacy</a> · <a href="/sitemap">Sitemap</a></div>
 </footer>'''
 
 WA = '<a class="wa" data-wa="Hello Divyanjali" href="#" aria-label="Chat with Divyanjali on WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/></svg></a>'
@@ -142,6 +142,7 @@ PH_TAG = (f'<script>window.DV_PH={{key:"{POSTHOG_KEY}",host:"{POSTHOG_HOST}"}}</
 SHARE_IMAGE = '/assets/img/prod-andal-vaibhavam.jpg'
 NOINDEX = ('/404', '/thank-you')
 INDEXED = []  # every page written, for sitemap.xml
+TITLES = {}  # url -> page title, for the HTML sitemap
 
 
 def short_title(t, limit=62):
@@ -175,6 +176,8 @@ def page(path, title, desc, body, extra_head='', scripts=''):
         seo += '<meta name="robots" content="noindex">\n'
     elif url not in INDEXED:
         INDEXED.append(url)
+    if path not in NOINDEX:
+        TITLES[url] = title
     extra_head = seo + extra_head
     return f'''<!doctype html>
 <html lang="en">
@@ -1509,6 +1512,25 @@ def patch_events_app():
     open(p, 'w', encoding='utf-8').write(s)
 
 # ---------------------------------------------------------------- write everything
+SITEMAP_GROUPS = [('', 'Main pages'), ('productions', 'Productions'), ('accolades', 'Dancers and accolades'), ('dancers', 'Dancers and accolades'), ('students', 'Dancers'), ('natya-iq', 'Natya IQ'), ('store', 'Store')]
+def html_sitemap():
+    groups = {}
+    for u in INDEXED:
+        if u.endswith('/sitemap'): continue
+        path = u[len(SITE_URL):] or '/'
+        seg = path.strip('/').split('/')
+        key = seg[0] if len(seg) > 1 else ''
+        name = dict(SITEMAP_GROUPS).get(key, key.replace('-', ' ').capitalize() or 'Main pages')
+        t = TITLES.get(u, path).split(' · ')[0].strip() or 'Home'
+        groups.setdefault(name, []).append((path, 'Home' if path == '/' else t))
+    order = [g for _, g in SITEMAP_GROUPS]
+    names = sorted(groups, key=lambda g: (order.index(g) if g in order else 99, g))
+    cols = ''.join(f'<div class="smap-g"><h2>{html.escape(g)}</h2><ul>' + ''.join(f'<li><a href="{p}">{html.escape(t)}</a></li>' for p, t in groups[g]) + '</ul></div>' for g in names)
+    count = sum(len(v) for v in groups.values())
+    return page('/sitemap', 'Sitemap · Divyanjali', f'Every page on the Divyanjali website, in one list: classes, productions, dancers, events and more.', f'''
+<section><div class="wrap"><p class="eyebrow">Sitemap</p><h1>Every page on this site</h1><p class="muted">{count} pages, grouped by section.</p>
+<div class="smap">{cols}</div></div></section>''')
+
 def write(name, fn, *args):
     PAGE[0] = '/' + name.replace('.html', '').replace('home', '')
     out = os.path.join(SITE, name)
@@ -1539,6 +1561,8 @@ if __name__ == '__main__':
           '<a class="btn" href="/learn">Classes</a><a class="btn-o" href="/choreographies">Productions</a><a class="btn-o" href="/events">Events</a><a class="btn-o" href="/book">Book and Enquire</a>')
     patch_events_app()
     INDEXED.append(SITE_URL + '/events')
+    TITLES.setdefault(SITE_URL + '/events', 'Events calendar')
+    write('sitemap.html', html_sitemap)
     today = __import__('datetime').date.today().isoformat()
     open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
