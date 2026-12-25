@@ -136,8 +136,8 @@ WA = '<a class="wa" data-wa="Hello Divyanjali" href="#" aria-label="Chat with Di
 SITE_URL = 'https://divyanjali.in'
 # PostHog: paste the project key (starts with phc_) and pick the host for the account's region.
 # US: https://us.i.posthog.com   EU: https://eu.i.posthog.com   Empty key = PostHog off.
-POSTHOG_KEY = ''
-POSTHOG_HOST = 'https://us.i.posthog.com'
+POSTHOG_KEY = 'phc_qekt85kDok7jFsyDuGVnHJPodxk28dJvKPb3SjzhFEsU'
+POSTHOG_HOST = 'https://eu.i.posthog.com'
 PH_TAG = (f'<script>window.DV_PH={{key:"{POSTHOG_KEY}",host:"{POSTHOG_HOST}"}}</script>\n<script defer src="/assets/ph.js"></script>\n' if POSTHOG_KEY else '')
 SHARE_IMAGE = '/assets/img/prod-andal-vaibhavam.jpg'
 NOINDEX = ('/404', '/thank-you')
