@@ -1,10 +1,33 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/", "destination": "/api/event" },
-    { "source": "/events", "destination": "/app.html" },
-    { "source": "/e/:code", "destination": "/api/event?code=:code" },
-    { "source": "/img/:code", "destination": "/api/img?code=:code" },
-    { "source": "/calendar.ics", "destination": "/api/calendar" }
+    {
+      "source": "/ingest/static/:path*",
+      "destination": "https://eu-assets.i.posthog.com/static/:path*"
+    },
+    {
+      "source": "/ingest/:path*",
+      "destination": "https://eu.i.posthog.com/:path*"
+    },
+    {
+      "source": "/",
+      "destination": "/api/event"
+    },
+    {
+      "source": "/events",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/e/:code",
+      "destination": "/api/event?code=:code"
+    },
+    {
+      "source": "/img/:code",
+      "destination": "/api/img?code=:code"
+    },
+    {
+      "source": "/calendar.ics",
+      "destination": "/api/calendar"
+    }
   ]
 }

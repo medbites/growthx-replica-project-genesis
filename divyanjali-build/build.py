@@ -137,7 +137,7 @@ SITE_URL = 'https://divyanjali.in'
 # PostHog: paste the project key (starts with phc_) and pick the host for the account's region.
 # US: https://us.i.posthog.com   EU: https://eu.i.posthog.com   Empty key = PostHog off.
 POSTHOG_KEY = 'phc_qekt85kDok7jFsyDuGVnHJPodxk28dJvKPb3SjzhFEsU'
-POSTHOG_HOST = 'https://eu.i.posthog.com'
+POSTHOG_HOST = '/ingest'  # proxied to eu.i.posthog.com by vercel.json, so ad blockers don't drop it
 PH_TAG = (f'<script>window.DV_PH={{key:"{POSTHOG_KEY}",host:"{POSTHOG_HOST}"}}</script>\n<script defer src="/assets/ph.js"></script>\n' if POSTHOG_KEY else '')
 SHARE_IMAGE = '/assets/img/prod-andal-vaibhavam.jpg'
 NOINDEX = ('/404', '/thank-you')
