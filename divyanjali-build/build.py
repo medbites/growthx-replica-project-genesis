@@ -383,17 +383,19 @@ def home():
                ('03', 'Online, from abroad', 'online', 'Live classes from Chennai, set to your time zone',
                 ['Live with the teacher, not recorded', 'Batches set to your time zone', 'The same syllabus as the Chennai classes'], 'Online')]
     flip = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+    ILL = {'ghungroo': 'children', 'aramandi': 'teens', 'online': 'online'}
+    ILL_W = {'ghungroo': 348, 'aramandi': 368, 'online': 355}
     back = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     cards = ''.join(f'''<article class="cc" style="--i:{i}">
       <div class="cc-in">
         <div class="cc-f">
-          <span class="ci">{icon(ic)}</span>
+          <span class="cc-ill"><img src="/assets/img/classes/{ILL[ic]}.webp" alt="" width="{ILL_W[ic]}" height="516" loading="lazy" decoding="async"></span>
           <h3>{t}</h3>
           <p class="muted">{d}</p>
           <button class="cc-flip" type="button" aria-expanded="false" aria-label="More about {t}">{flip}<span>See what you learn</span></button>
         </div>
         <div class="cc-b" aria-hidden="true">
-          <div class="cc-bh"><span class="ci sm">{icon(ic)}</span><h3>{t}</h3></div>
+          <div class="cc-bh"><span class="cc-ill sm"><img src="/assets/img/classes/{ILL[ic]}.webp" alt="" width="{ILL_W[ic]}" height="516" loading="lazy" decoding="async"></span><h3>{t}</h3></div>
           <ul>{"".join(f"<li>{e(x)}</li>" for x in pts)}</ul>
           <a class="btn" href="/learn?class={tag.replace(" ", "+")}#enquire" tabindex="-1">Book a trial</a>
           <button class="cc-flip back" type="button" tabindex="-1" aria-label="Back">{back}<span>Back</span></button>
