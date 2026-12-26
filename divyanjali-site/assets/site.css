@@ -1457,3 +1457,6 @@ main [style*="text-align:center"] p,main .center p,.cta p,.vh p{margin-inline:au
 /* Slideshow dots: same look, 24px tap area (WCAG 2.2 target size) */
 .ar-dots{gap:2px}
 .ar-dots button{background-clip:content-box;box-sizing:content-box;padding:7.5px}
+
+/* Hero: kicker, title, quote and lead share one left edge (a general centring rule was pulling the paragraphs to the middle) */
+.vh .vh-in p{margin-inline:0;text-align:left}
