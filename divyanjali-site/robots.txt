@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /thank-you
+Disallow: /report
+Disallow: /api/
+
+Sitemap: https://divyanjali.in/sitemap.xml

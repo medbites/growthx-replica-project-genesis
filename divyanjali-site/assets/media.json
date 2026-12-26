@@ -1,0 +1,108 @@
+{
+  "_how": "Add videos here. YouTube: paste the video link in 'link'. 'cat' is the Gallery filter: Dr. S. Divyasena, Performances, 30 Years, Students. 'date' (YYYY-MM) is optional. Instagram: paste the post or reel link in 'link'. Save, and the Gallery page updates.",
+  "youtube": [
+    {
+      "link": "https://www.youtube.com/watch?v=aIlJ63zRRZI",
+      "title": "Thiruppugazh · Dr. S. Divyasena",
+      "cat": "Dr. S. Divyasena",
+      "date": "2026-11"
+    },
+    {
+      "link": "https://www.youtube.com/watch?v=UBrVYS8NwZk",
+      "title": "Acharya Dr. S. Divyasena: Dance of Devotion",
+      "cat": "Dr. S. Divyasena",
+      "date": "2024-08"
+    },
+    {
+      "link": "https://www.youtube.com/watch?v=CcyMr5x05l8",
+      "title": "Trio Bharatanatyam · Dr. S. Divyasena, Shabin Bright, Upanisha K",
+      "cat": "Dr. S. Divyasena",
+      "date": "2025-03"
+    },
+    {
+      "link": "https://www.youtube.com/watch?v=fd0WP7PfHM4",
+      "title": "Navadurga Stotram",
+      "cat": "Performances",
+      "date": "2025-10"
+    },
+    {
+      "link": "https://www.youtube.com/watch?v=HzpJKtO8kPs",
+      "title": "Ganesha Pancharatnam",
+      "cat": "Performances",
+      "date": "2025-08"
+    },
+    {
+      "link": "https://www.youtube.com/watch?v=So5SO_M4zZ8",
+      "title": "Dasavatharam · Ten avatars of Vishnu",
+      "cat": "Performances",
+      "date": ""
+    },
+    {
+      "link": "https://www.youtube.com/watch?v=7g505MXqnec",
+      "title": "Divyanjali on stage",
+      "cat": "Performances",
+      "date": ""
+    },
+    {
+      "link": "https://www.youtube.com/watch?v=VOdb99DTnrw",
+      "title": "30 years of Divyanjali",
+      "cat": "30 Years",
+      "date": "2024-07"
+    },
+    {
+      "link": "https://www.youtube.com/watch?v=CeX53ikBGHw",
+      "title": "The 30th year annual day",
+      "cat": "30 Years",
+      "date": "2024-11"
+    },
+    {
+      "link": "https://www.youtube.com/watch?v=KoqTjv1Utqc",
+      "title": "The artistic journey of Sri B.P. Haribabu",
+      "cat": "30 Years",
+      "date": "2024-09"
+    },
+    {
+      "link": "https://www.youtube.com/watch?v=ftPpzF_4eO8",
+      "title": "The journey of Kalarpanam",
+      "cat": "30 Years",
+      "date": "2024-10"
+    },
+    {
+      "link": "https://www.youtube.com/watch?v=QxdrjVGsDgY",
+      "title": "Glimpses of Vaishnavi · solo Bharatanatyam",
+      "cat": "Students",
+      "date": "2025-04"
+    },
+    {
+      "link": "https://www.youtube.com/watch?v=7_uKJutDrrE",
+      "title": "Glimpses of A. Anandaraj · Anusham Arts Academy",
+      "cat": "Students",
+      "date": "2025-03"
+    },
+    {
+      "link": "https://www.youtube.com/watch?v=GBjjTQjMmKM",
+      "title": "Aishwarya K · Margazhi Utsav",
+      "cat": "Students",
+      "date": "2025-02"
+    },
+    {
+      "link": "https://www.youtube.com/watch?v=3pkkYxtLJbs",
+      "title": "Glimpses of Akshara Balaji · Margazhi Utsav 2024-25",
+      "cat": "Students",
+      "date": "2025-02"
+    },
+    {
+      "link": "https://www.youtube.com/watch?v=Z4i2oSa3r5I",
+      "title": "Ananda Narthana Ganapathim · Krishnapriya P",
+      "cat": "Students",
+      "date": "2024-09"
+    },
+    {
+      "link": "https://www.youtube.com/watch?v=POQlGhZv4Oo",
+      "title": "Chinna Chinna Padam Vaithu · Upanisha K",
+      "cat": "Students",
+      "date": "2024-08"
+    }
+  ],
+  "instagram": []
+}
