@@ -1460,3 +1460,18 @@ main [style*="text-align:center"] p,main .center p,.cta p,.vh p{margin-inline:au
 
 /* Hero: kicker, title, quote and lead share one left edge (a general centring rule was pulling the paragraphs to the middle) */
 .vh .vh-in p{margin-inline:0;text-align:left}
+
+/* Class finder: minimal choices. Text first, one quiet selector ring on the right (no mixed stock icons). */
+.fd-o{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.fd-o button{grid-template-columns:minmax(0,1fr) 22px;column-gap:14px;row-gap:2px;padding:16px 18px;background:#FFFFFF;border-color:var(--line)}
+.fd-o button b{grid-column:1;font-weight:600;font-size:1rem;letter-spacing:.005em}
+.fd-o button small{grid-column:1;font-size:.82rem}
+.fd-r{grid-column:2;grid-row:1/span 2;align-self:center;width:22px;height:22px;border-radius:50%;border:1.5px solid #CFC5B8;position:relative;transition:border-color .2s}
+.fd-r::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--deep);transform:scale(0);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.fd-o button:hover{border-color:var(--saffron);background:#FFFFFF}
+.fd-o button:hover .fd-r{border-color:var(--saffron)}
+.fd-o button:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+.fd-o button[aria-pressed="true"]{border-color:var(--deep);background:var(--tint)}
+.fd-o button[aria-pressed="true"] .fd-r{border-color:var(--deep)}
+.fd-o button[aria-pressed="true"] .fd-r::after{transform:scale(1)}
+@media (prefers-reduced-motion:reduce){.fd-r::after{transition:none}}

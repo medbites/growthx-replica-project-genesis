@@ -1263,7 +1263,7 @@ def learn():
                 '<a class="fc reveal" href="/haribabu" style="--i:1"><span class="face"><img src="/assets/img/haribabu-mridangam.webp" alt="Sri B.P. Haribabu" loading="lazy" width="360" height="360" style="object-position:36% 18%"></span><b>Sri B.P. Haribabu</b><span>Laya, rhythm</span></a>'
                 + ''.join(f'<a class="fc reveal" href="/students/{p["slug"]}" style="--i:{i + 2}">{st_face(p)}<b>{e(p["display"])}</b><span>Faculty</span></a>' for i, p in enumerate(fac)))
     q = lambda name, label, opts: (f'<fieldset class="fd-q" data-q="{name}"><legend>{label}</legend><div class="fd-o">'
-        + ''.join(f'<button type="button" data-v="{e(v)}" aria-pressed="false">{icon(ic)}<b>{e(t)}</b><small>{e(s)}</small></button>' for v, ic, t, s in opts) + '</div></fieldset>')
+        + ''.join(f'<button type="button" data-v="{e(v)}" aria-pressed="false"><b>{e(t)}</b><small>{e(s)}</small><span class="fd-r" aria-hidden="true"></span></button>' for v, ic, t, s in opts) + '</div></fieldset>')
     return page('/learn', 'Learn Bharatanatyam in Chennai and online · Divyanjali',
         'Bharatanatyam classes for children, teens and adults in CIT Nagar, Chennai, and live online classes from Chennai for students abroad. Find your class in three taps.', f'''
 {crumbs(('Learn', None))}
